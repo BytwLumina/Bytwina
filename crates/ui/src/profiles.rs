@@ -1317,7 +1317,7 @@ fn activity_summary(activity: &model::RichActivity) -> String {
 
 /// Secondary lines under an activity title. Discord repeats the title as `details` for streams
 /// and some games, so the same text must not be drawn twice on one card.
-fn activity_lines<'a>(activity: &'a model::RichActivity, spotify: bool) -> Vec<&'a str> {
+fn activity_lines(activity: &model::RichActivity, spotify: bool) -> Vec<&str> {
 	let title = if spotify {
 		activity
 			.details
