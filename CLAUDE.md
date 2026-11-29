@@ -61,7 +61,7 @@ Dependency facts worth remembering (they are what the policy gate protects):
 ## 3. Layout and dependency rules
 
 ```
-apps/desktop/          59 modules — the only place network, core, UI and OS meet
+apps/desktop/          65 modules — the only place network, core, UI and OS meet
 crates/model/          UI-neutral entities, no I/O
 crates/discord-protocol/  wire JSON DTOs, bounded parsers
 crates/discord-gateway/   gateway WebSocket (zlib-stream, v10)
@@ -71,7 +71,7 @@ crates/client-core/       State, commands, events, domain logic
 crates/session-cache/     one bounded RAM timeline window per channel
 crates/local-store/       SQLite, account-isolated
 crates/platform/          keyring, tray, notifications, hotkeys, webviews, MF capture
-crates/ui/             115 modules — egui views, tokens, i18n, artwork
+crates/ui/             118 modules — egui views, tokens, i18n, artwork
 crates/extensions/       Wasm plugin runtime
 crates/diagnostics/      opt-in bounded log
 crates/test-support/     synthetic fixtures only

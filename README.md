@@ -363,7 +363,7 @@ cargo xtask package
 | **Profile Cards & Editing** | Implemented | On-demand profile popouts with banners, bios, badges, connections; native in-app editor for display name, bio, pronouns, and custom accent color with live preview |
 | **Server & Group Actions** | Implemented | Server dropdown with friend invites and leave server; group DM actions (edit name/icon preview, mute, leave) |
 | **Context Menus & Shortcuts** | Implemented | Right-click context menus for messages, media (save/copy), server channels, and members |
-| **Typing Indicators** | Implemented | Displays incoming typing with short expiry; Bytwina strictly avoids emitting outgoing typing signals |
+| **Typing Indicators** | Implemented | Displays incoming typing with short expiry and sends this account's own indicator at most once every 8 seconds per channel, only while it can send there |
 | **Persistence & Drafts** | Implemented | Bounded SQLite cache for history, drafts, settings, and diagnostics; OS credential store for auth tokens; sanitary logout |
 | **Internationalization** | Partial | Bundled Inter font, CJK and Arabic font fallbacks included; full IME and bidirectional editing unverified |
 
@@ -387,10 +387,13 @@ bytwina/
 │   ├── discord-gateway/  # WebSocket gateway client with heartbeat and resume
 │   ├── discord-voice/    # Opus codecs, RTP/UDP transport, DAVE v1, Sonora AEC, RNNoise, video decoding
 │   ├── local-store/      # Bounded SQLite database for history, drafts, settings
-│   ├── platform/         # OS credential store (Keychain/CredManager/SecretService)
+│   ├── platform/         # Keyring, tray, notifications, hotkeys, native webviews, media capture
+│   ├── extensions/       # Sandboxed Wasm plugin runtime and capability gate
+│   ├── diagnostics/      # Opt-in, bounded and redacted diagnostic log
 │   └── test-support/     # Deterministic synthetic fixtures and mocks
 └── tools/
     ├── replay-bench/     # Benchmarking harness for state reducers
+    ├── tray-debug/       # Native tray menu inspector
     └── xtask/            # Workspace automation tasks (packaging, checks, linting)
 ```
 

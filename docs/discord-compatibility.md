@@ -1,4 +1,4 @@
-# Discord compatibility — checked 2026-09-10
+# Discord compatibility — checked 2026-11-10
 
 ## Quests — November 10, 2026
 
