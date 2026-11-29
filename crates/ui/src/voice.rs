@@ -2982,8 +2982,7 @@ impl MessagingUi {
 				self.voice_processing.profile = profile;
 			}
 		}
-		let fell_back =
-			"voice-voice-processing-controls-rnnoise-is-active-this-device-is-too-busy-for-deepfilternet";
+		let fell_back = "voice-voice-processing-controls-rnnoise-is-active-this-device-is-too-busy-for-deepfilternet";
 		if self.voice_processing.profile == InputProfile::VoiceIsolation
 			&& self.voice_suppression_fell_back
 		{
@@ -3039,7 +3038,10 @@ impl MessagingUi {
 			}
 			design::card_divider(ui);
 			let choices = [
-				(NoiseSuppression::Auto, "voice-voice-processing-controls-automatic"),
+				(
+					NoiseSuppression::Auto,
+					"voice-voice-processing-controls-automatic",
+				),
 				(NoiseSuppression::Off, "voice-voice-processing-controls-off"),
 				(NoiseSuppression::RnNoise, "RNNoise"),
 				(NoiseSuppression::WebRtc, "WebRTC"),
