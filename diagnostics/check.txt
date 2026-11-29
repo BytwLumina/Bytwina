@@ -1,0 +1,80 @@
+ 		);
+ 		ui.add_space(22.0);
+ 		ui.label(
+[31m-			ui::design::semibold(
+[0m[31m-				ui,
+[0m[31m-				ui::i18n::translate("main-sign-in-screen-bytwina"),
+[0m[31m-				34.0,
+[0m[31m-			)
+[0m[31m-			.color(p.text_strong),
+[0m[32m+			ui::design::semibold(ui, ui::i18n::translate("main-sign-in-screen-bytwina"), 34.0)
+[0m[32m+				.color(p.text_strong),
+[0m 		);
+ 		ui.add_space(10.0);
+ 		ui.add(
+Diff in \\?\D:\a\Bytwina\Bytwina\apps\desktop\src\sign_in.rs:705:
+ 			egui::FontId::new(11.0, ui::design::medium_family(ui.ctx())),
+ 			p.muted,
+ 		);
+[31m-		let (pill, _) =
+[0m[31m-			ui.allocate_exact_size(egui::vec2(stage.size().x + 18.0, 21.0), egui::Sense::hover());
+[0m[32m+		let (pill, _) = ui.allocate_exact_size(
+[0m[32m+			egui::vec2(stage.size().x + 18.0, 21.0),
+[0m[32m+			egui::Sense::hover(),
+[0m[32m+		);
+[0m 		ui.painter().rect_stroke(
+ 			pill,
+ 			10,
+Diff in \\?\D:\a\Bytwina\Bytwina\crates\client-core\src\preload.rs:337:
+ 		if !self.can_preload() {
+ 			return None;
+ 		}
+[31m-		let user = visible
+[0m[31m-			.iter()
+[0m[31m-			.copied()
+[0m[31m-			.take(BADGE_SCAN)
+[0m[31m-			.find(|user| {
+[0m[31m-				user.0 != 0
+[0m[31m-					&& self.profile_cache.peek(*user, now).is_none()
+[0m[31m-					&& self.profile_cache.badges(*user, now).is_none()
+[0m[31m-					&& !self.profile.as_ref().is_some_and(|view| view.user == *user)
+[0m[31m-			})?;
+[0m[32m+		let user = visible.iter().copied().take(BADGE_SCAN).find(|user| {
+[0m[32m+			user.0 != 0
+[0m[32m+				&& self.profile_cache.peek(*user, now).is_none()
+[0m[32m+				&& self.profile_cache.badges(*user, now).is_none()
+[0m[32m+				&& !self.profile.as_ref().is_some_and(|view| view.user == *user)
+[0m[32m+		})?;
+[0m 		let request = self.preload.badges.admit(user, None, now)?;
+[31m-		Some(Command::Prefetch(Box::new(self.badge_command(user, request))))
+[0m[32m+		Some(Command::Prefetch(Box::new(
+[0m[32m+			self.badge_command(user, request),
+[0m[32m+		)))
+[0m 	}
+ 	/// How long until a resting pointer becomes intent, so the UI can wake without input.
+ 	pub fn preload_wake(&self, now: Instant) -> Option<Duration> {
+Diff in \\?\D:\a\Bytwina\Bytwina\crates\client-core\src\profile.rs:59:
+ 	pub(crate) fn badges(&self, user: Id, now: Instant) -> Option<&[model::ProfileBadge]> {
+ 		self.badges
+ 			.iter()
+[31m-			.find(|row| {
+[0m[31m-				row.user == user && now.saturating_duration_since(row.fetched) <= CACHE_TTL
+[0m[31m-			})
+[0m[32m+			.find(|row| row.user == user && now.saturating_duration_since(row.fetched) <= CACHE_TTL)
+[0m 			.map(|row| row.badges.as_slice())
+ 	}
+ 	pub(crate) fn insert_badges(
+Diff in \\?\D:\a\Bytwina\Bytwina\crates\ui\src\profiles.rs:1319:
+ /// and some games, so the same text must not be drawn twice on one card.
+ fn activity_lines<'a>(activity: &'a model::RichActivity, spotify: bool) -> Vec<&'a str> {
+ 	let title = if spotify {
+[31m-		activity.details.as_deref().unwrap_or(activity.name.as_str())
+[0m[32m+		activity
+[0m[32m+			.details
+[0m[32m+			.as_deref()
+[0m[32m+			.unwrap_or(activity.name.as_str())
+[0m 	} else {
+ 		activity.name.as_str()
+ 	};
+cargo fmt --all -- --check failed
+[1m[91merror[0m: process didn't exit successfully: `target\debug\xtask.exe check` (exit code: 1)

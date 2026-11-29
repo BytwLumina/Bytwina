@@ -1,0 +1,120 @@
+[1m[92m   Compiling[0m scrypt v0.11.0
+[1m[92m   Compiling[0m openmls_rust_crypto v0.5.1
+[1m[92m   Compiling[0m fluent-templates v0.15.1
+[1m[92m   Compiling[0m notify-rust v4.18.0
+[1m[92m   Compiling[0m accesskit_winit v0.34.1
+[1m[92m   Compiling[0m extensions v0.0.1 (D:\a\Bytwina\Bytwina\crates\extensions)
+[1m[92m   Compiling[0m tokio-tungstenite v0.30.0
+[1m[92m   Compiling[0m keyring v4.2.0
+[1m[92m   Compiling[0m arboard v3.6.1
+[1m[92m   Compiling[0m openmls_basic_credential v0.5.0
+[1m[92m   Compiling[0m sonora-agc2 v0.2.0
+[1m[92m   Compiling[0m sonora-aec3 v0.2.0
+[1m[92m   Compiling[0m tiny-skia v0.12.0
+[1m[92m   Compiling[0m sonora-ns v0.2.0
+[1m[92m   Compiling[0m poll-promise v0.3.0
+[1m[92m   Compiling[0m webbrowser v1.2.4
+[1m[92m   Compiling[0m hashlink v0.12.2
+[1m[92m   Compiling[0m num-derive v0.4.2
+[1m[92m   Compiling[0m roxmltree v0.21.1
+[1m[92m   Compiling[0m simplecss v0.2.2
+[1m[92m   Compiling[0m unicode-script v0.5.8
+[1m[92m   Compiling[0m fallible-iterator v0.3.0
+[1m[92m   Compiling[0m imagesize v0.15.0
+[1m[92m   Compiling[0m discord-voice v0.0.1 (D:\a\Bytwina\Bytwina\crates\discord-voice)
+[1m[92m   Compiling[0m extended v0.1.0
+[1m[92m   Compiling[0m unicode-bidi v0.3.18
+[1m[92m   Compiling[0m data-url v0.3.2
+[1m[92m   Compiling[0m ruzstd v0.9.1
+[1m[92m   Compiling[0m pico-args v0.5.0
+[1m[92m   Compiling[0m hex-literal v0.3.4
+[1m[92m   Compiling[0m fallible-streaming-iterator v0.1.9
+[1m[92m   Compiling[0m rusqlite v0.41.1
+[1m[92m   Compiling[0m davey v0.1.4 (D:\a\Bytwina\Bytwina\vendor\davey)
+[1m[92m   Compiling[0m usvg v0.48.1
+[1m[92m   Compiling[0m symphonia-format-riff v0.6.1
+[1m[92m   Compiling[0m egui_system_fonts v0.36.2 (https://github.com/emilk/egui?rev=4821fc54ae083ac516e137a61e70550330e55169#4821fc54)
+[1m[92m   Compiling[0m egui-winit v0.36.2 (D:\a\Bytwina\Bytwina\vendor\egui-winit)
+[1m[92m   Compiling[0m sonora v0.2.0
+[1m[92m   Compiling[0m platform v0.0.1 (D:\a\Bytwina\Bytwina\crates\platform)
+[1m[92m   Compiling[0m egui-wgpu v0.36.2 (https://github.com/emilk/egui?rev=4821fc54ae083ac516e137a61e70550330e55169#4821fc54)
+[1m[92m   Compiling[0m opus2 v0.4.0
+[1m[92m   Compiling[0m dirs v7.0.0
+[1m[92m   Compiling[0m nnnoiseless v0.5.2
+[1m[92m   Compiling[0m openh264 v0.9.8
+[1m[92m   Compiling[0m windows-capture v2.0.1
+[1m[92m   Compiling[0m symphonia-format-isomp4 v0.6.1
+[1m[92m   Compiling[0m symphonia-codec-vorbis v0.6.1
+[1m[92m   Compiling[0m symphonia-bundle-flac v0.6.1
+[1m[92m   Compiling[0m symphonia-codec-alac v0.6.1
+[1m[92m   Compiling[0m symphonia-format-ogg v0.6.1
+[1m[92m   Compiling[0m symphonia-codec-aac v0.6.1
+[1m[92m   Compiling[0m test-support v0.0.1 (D:\a\Bytwina\Bytwina\crates\test-support)
+[1m[92m   Compiling[0m symphonia-bundle-mp3 v0.6.1
+[1m[92m   Compiling[0m symphonia-codec-pcm v0.6.1
+[1m[92m   Compiling[0m rgb v0.8.53
+[1m[92m   Compiling[0m bytwina v0.0.1 (D:\a\Bytwina\Bytwina\apps\desktop)
+[1m[92m   Compiling[0m rtrb v0.4.0
+[1m[92m   Compiling[0m typed-path v0.12.3
+[1m[92m   Compiling[0m pollster v1.0.1
+[1m[92m   Compiling[0m eframe v0.36.2 (https://github.com/emilk/egui?rev=4821fc54ae083ac516e137a61e70550330e55169#4821fc54)
+[1m[92m   Compiling[0m zip v9.0.5
+[1m[92m   Compiling[0m resvg v0.48.1
+[1m[92m   Compiling[0m symphonia v0.6.1
+[1m[92m   Compiling[0m local-store v0.0.1 (D:\a\Bytwina\Bytwina\crates\local-store)
+[1m[92m   Compiling[0m ui v0.0.1 (D:\a\Bytwina\Bytwina\crates\ui)
+[1m[92m   Compiling[0m rasterlottie v0.2.2
+[1m[92m   Compiling[0m discord-gateway v0.0.1 (D:\a\Bytwina\Bytwina\crates\discord-gateway)
+[1m[92m   Compiling[0m discord-api v0.0.1 (D:\a\Bytwina\Bytwina\crates\discord-api)
+[1m[92m   Compiling[0m md4 v0.10.2
+[1m[93mwarning[0m[1m[97m: linker stdout: libopenh264_sys2-3f7acff225a30c85.rlib(dct.o) : warning LNK4255: library contain multiple objects of the same name; linking object as if no debug info[0m
+  [1m[96m|[0m
+  [1m[96m= [0m[1m[97mnote[0m: `#[warn(linker_messages)]` on by default
+
+[1m[93mwarning[0m: `bytwina` (bin "bytwina" test) generated 1 warning
+[1m[92m    Finished[0m `test` profile [unoptimized + debuginfo] target(s) in 7m 22s
+[1m[92m     Running[0m unittests src\main.rs (target\debug\deps\bytwina-0e69c3c406925ca2.exe)
+
+running 6 tests
+test connection::tests::typing_wakeups_are_selected_bounded_and_coalesced ... ok
+test connection::tests::typing_burst_cannot_consume_reliable_message_slots ... ok
+test connection::tests::unselected_direct_typing_reaches_state_through_the_transport_gate ... ok
+test connection::tests::message_writes_wait_for_started_typing_and_discard_pending_indicators ... ok
+test tests::group_demo_loads_history_before_observing_typing ... ok
+test extension_app::tests::extension_activity_distinguishes_unloaded_pins_and_live_typing ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 229 filtered out; finished in 0.21s
+
+[1m[92m     Running[0m unittests src\lib.rs (target\debug\deps\client_core-0ab2b7242c78702c.exe)
+
+running 7 tests
+test typing::tests::direct_conversations_keep_typing_without_being_selected ... ok
+test typing::tests::incoming_typing_does_not_invalidate_timeline_residents_or_revision ... ok
+test typing::tests::expiry_uses_wire_age_and_monotonic_deadline_without_mutating_queries ... ok
+test typing::tests::own_typing_is_sent_while_composing_at_most_every_eight_seconds ... ok
+test typing::tests::switching_drafts_keeps_each_channels_outgoing_throttle ... ok
+test typing::tests::navigation_session_and_permission_transitions_clear_typing ... ok
+test typing::tests::bounded_flood_refresh_and_out_of_order_signals_have_fixed_storage ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 242 filtered out; finished in 0.00s
+
+[1m[92m     Running[0m unittests src\lib.rs (target\debug\deps\discord_api-6f20237914733e4a.exe)
+
+running 1 test
+test tests::typing_indicator_posts_an_empty_documented_request ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 83 filtered out; finished in 0.01s
+
+[1m[92m     Running[0m unittests src\lib.rs (target\debug\deps\ui-63b318358c3def75.exe)
+
+running 7 tests
+test typing::tests::a_local_friend_nickname_names_the_typist ... ok
+test typing::tests::a_message_the_person_wrote_names_them_before_one_that_merely_mentions_them ... ok
+test keybinds::tests::default_push_to_talk_does_not_consume_typing ... ok
+test typing::tests::bounded_names_and_expiry_render_without_idle_repaints_or_scope_leaks ... ok
+test composer_tests::typing_a_draft_sends_one_typing_indicator_until_it_lapses ... ok
+test typing::tests::unknown_typist_uses_generic_label_and_composer_keeps_draft_without_commands ... ok
+test composer_tests::an_unmodified_diagnostics_key_does_not_replace_the_clipboard_while_typing ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 459 filtered out; finished in 0.24s
+
