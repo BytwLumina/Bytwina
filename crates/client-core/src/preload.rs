@@ -337,18 +337,16 @@ impl State {
 		if !self.can_preload() {
 			return None;
 		}
-		let user = visible
-			.iter()
-			.copied()
-			.take(BADGE_SCAN)
-			.find(|user| {
-				user.0 != 0
-					&& self.profile_cache.peek(*user, now).is_none()
-					&& self.profile_cache.badges(*user, now).is_none()
-					&& !self.profile.as_ref().is_some_and(|view| view.user == *user)
-			})?;
+		let user = visible.iter().copied().take(BADGE_SCAN).find(|user| {
+			user.0 != 0
+				&& self.profile_cache.peek(*user, now).is_none()
+				&& self.profile_cache.badges(*user, now).is_none()
+				&& !self.profile.as_ref().is_some_and(|view| view.user == *user)
+		})?;
 		let request = self.preload.badges.admit(user, None, now)?;
-		Some(Command::Prefetch(Box::new(self.badge_command(user, request))))
+		Some(Command::Prefetch(Box::new(
+			self.badge_command(user, request),
+		)))
 	}
 	/// How long until a resting pointer becomes intent, so the UI can wake without input.
 	pub fn preload_wake(&self, now: Instant) -> Option<Duration> {
