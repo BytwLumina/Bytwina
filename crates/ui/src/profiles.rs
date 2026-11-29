@@ -1319,7 +1319,10 @@ fn activity_summary(activity: &model::RichActivity) -> String {
 /// and some games, so the same text must not be drawn twice on one card.
 fn activity_lines<'a>(activity: &'a model::RichActivity, spotify: bool) -> Vec<&'a str> {
 	let title = if spotify {
-		activity.details.as_deref().unwrap_or(activity.name.as_str())
+		activity
+			.details
+			.as_deref()
+			.unwrap_or(activity.name.as_str())
 	} else {
 		activity.name.as_str()
 	};
