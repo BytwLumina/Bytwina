@@ -150,7 +150,7 @@ primary UI is not Electron and not a WebView; webviews exist only for login and 
 | Licence | Dual MIT OR Apache-2.0, `publish = false` |
 | Author | "Lumina contributors"; org `BytwLumina`; repo `BytwLumina/Bytwina` |
 | Platforms | **Windows 10/11 is the current target**; macOS/Linux code exists but builds are paused |
-| Size | ~359k lines of Rust across 13 crates and one app (excluding `vendor/`) |
+| Size | ~360k lines of Rust across 14 crates and one app (excluding `vendor/`) |
 
 Largest files, so you know where the weight is: `crates/ui/src/lib.rs` (10.5k lines),
 `apps/desktop/src/main.rs` (7.8k), `crates/client-core/src/lib.rs` (7.1k),
@@ -179,6 +179,7 @@ Bytwina/
 │   ├── discord-gateway/   11 modules — WebSocket Gateway (9.5k)
 │   ├── discord-api/       36 modules — REST adapter (14.6k)
 │   ├── discord-voice/     49 modules — media, DAVE/E2EE (24.7k)
+│   ├── deepfilternet/     3 modules — DeepFilterNet3 noise suppression (0.7k)
 │   ├── client-core/       57 modules — state and domain logic (47.2k)
 │   ├── session-cache/     bounded RAM timeline (1.7k)
 │   ├── local-store/       SQLite cache, schema v29 (3.9k)

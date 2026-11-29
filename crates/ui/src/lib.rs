@@ -522,6 +522,8 @@ pub struct MessagingUi {
 	pub voice_processing: model::voice_settings::VoiceProcessing,
 	pub voice_preview_requested: bool,
 	pub voice_preview_level: Option<f32>,
+	/// Automatic suppression found DeepFilterNet too costly and runs RNNoise instead.
+	pub voice_suppression_fell_back: bool,
 	pub voice_preview_status: &'static str,
 	/// Device-local application shortcuts; the desktop host mirrors the global binding.
 	pub keybinds: model::Keybinds,

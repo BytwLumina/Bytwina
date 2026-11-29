@@ -1,2 +1,6 @@
 # Release packages are hash-addressed artifacts; never rewrite their line endings.
 *.bytwina-extension -text
+
+# DeepFilterNet weights and reference PCM are byte-exact inputs, not text.
+crates/deepfilternet/src/dfn3.weights binary
+crates/deepfilternet/tests/fixtures/reference.f32 binary

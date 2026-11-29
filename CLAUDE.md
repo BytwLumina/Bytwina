@@ -23,7 +23,7 @@ target; macOS/Linux code exists but is paused.
 | Repo | `BytwLumina/Bytwina` — <https://github.com/BytwLumina/Bytwina> |
 | Releases | nightly on a 03:17 UTC schedule, manual `nightly`/`production` dispatch, and pushes touching `Cargo.*`, `apps/**`, `crates/**`, `.github/release/**`, `packaging/windows/**` |
 | Toolchain | pinned `1.98.1` (`rust-toolchain.toml`), edition 2024, resolver 3, `Cargo.lock` is committed |
-| Size | 13 crates + `apps/desktop` + 3 tools (`xtask`, `replay-bench`, `tray-debug`) |
+| Size | 14 crates + `apps/desktop` + 3 tools (`xtask`, `replay-bench`, `tray-debug`) |
 | Licence | MIT OR Apache-2.0, `publish = false`, author "Lumina contributors" |
 
 A build that compiles is **not** evidence that a Discord route works. See §10.
@@ -67,6 +67,7 @@ crates/discord-protocol/  wire JSON DTOs, bounded parsers
 crates/discord-gateway/   gateway WebSocket (zlib-stream, v10)
 crates/discord-api/       REST adapter (4 permits, 2 reserved for foreground)
 crates/discord-voice/     media, DAVE/E2EE
+crates/deepfilternet/     DeepFilterNet3 noise suppression in plain Rust
 crates/client-core/       State, commands, events, domain logic
 crates/session-cache/     one bounded RAM timeline window per channel
 crates/local-store/       SQLite, account-isolated
