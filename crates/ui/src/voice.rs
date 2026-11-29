@@ -2958,7 +2958,7 @@ impl MessagingUi {
 			(
 				InputProfile::VoiceIsolation,
 				"voice-voice-processing-controls-voice-isolation",
-				"Automatic noise suppression, echo cancellation and automatic gain for speech.",
+				"voice-voice-processing-controls-automatic-noise-suppression-echo-cancellation-and-automatic-gain-for-speech",
 			),
 			(
 				InputProfile::Studio,
@@ -2982,7 +2982,8 @@ impl MessagingUi {
 				self.voice_processing.profile = profile;
 			}
 		}
-		let fell_back = "RNNoise is active: this device is too busy for DeepFilterNet.";
+		let fell_back =
+			"voice-voice-processing-controls-rnnoise-is-active-this-device-is-too-busy-for-deepfilternet";
 		if self.voice_processing.profile == InputProfile::VoiceIsolation
 			&& self.voice_suppression_fell_back
 		{
@@ -3038,7 +3039,7 @@ impl MessagingUi {
 			}
 			design::card_divider(ui);
 			let choices = [
-				(NoiseSuppression::Auto, "Automatic"),
+				(NoiseSuppression::Auto, "voice-voice-processing-controls-automatic"),
 				(NoiseSuppression::Off, "voice-voice-processing-controls-off"),
 				(NoiseSuppression::RnNoise, "RNNoise"),
 				(NoiseSuppression::WebRtc, "WebRTC"),
@@ -3076,7 +3077,7 @@ impl MessagingUi {
 					if self.voice_suppression_fell_back {
 						fell_back
 					} else {
-						"Uses DeepFilterNet, and RNNoise when this device is too busy for it."
+						"voice-voice-processing-controls-uses-deepfilternet-and-rnnoise-when-this-device-is-too-busy-for-it"
 					},
 				);
 			}

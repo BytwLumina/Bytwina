@@ -5060,3 +5060,7 @@ screen-share-network-checking = Проверка сети для демонст�
 screen-share-securing-video = Защита видео экрана…
 screen-share-waiting-for-others = Предпросмотр экрана · ожидание других
 screen-share-live = Вы показываете свой экран
+voice-voice-processing-controls-automatic = Автоматически
+voice-voice-processing-controls-automatic-noise-suppression-echo-cancellation-and-automatic-gain-for-speech = Автоматическое подавление шума, эхоподавление и автоматическое усиление речи.
+voice-voice-processing-controls-uses-deepfilternet-and-rnnoise-when-this-device-is-too-busy-for-it = Использует DeepFilterNet, а при высокой нагрузке — RNNoise.
+voice-voice-processing-controls-rnnoise-is-active-this-device-is-too-busy-for-deepfilternet = RNNoise активен: устройство слишком загружено для DeepFilterNet.

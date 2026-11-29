@@ -5040,3 +5040,7 @@ screen-share-network-checking = 画面共有のネットワークを確認して
 screen-share-securing-video = 画面映像を保護しています…
 screen-share-waiting-for-others = 画面プレビュー · 他の参加者を待っています
 screen-share-live = 画面を共有しています
+voice-voice-processing-controls-automatic = 自動
+voice-voice-processing-controls-automatic-noise-suppression-echo-cancellation-and-automatic-gain-for-speech = 音声向けの自動ノイズ抑制、エコー除去、自動ゲイン。
+voice-voice-processing-controls-uses-deepfilternet-and-rnnoise-when-this-device-is-too-busy-for-it = DeepFilterNet を使用し、このデバイスが手一杯のときは RNNoise を使います。
+voice-voice-processing-controls-rnnoise-is-active-this-device-is-too-busy-for-deepfilternet = RNNoise が有効です: このデバイスは DeepFilterNet には手一杯です。
