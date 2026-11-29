@@ -1449,6 +1449,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "deepfilternet"
+version = "0.0.1"
+dependencies = [
+ "bytemuck",
+ "realfft",
+]
+
+[[package]]
 name = "der"
 version = "0.7.10"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1485,14 +1493,6 @@ dependencies = [
  "rustc_version",
  "syn 2.0.119",
  "unicode-xid",
-]
-
-[[package]]
-name = "deepfilternet"
-version = "0.0.1"
-dependencies = [
- "bytemuck",
- "realfft",
 ]
 
 [[package]]
@@ -1606,6 +1606,7 @@ dependencies = [
  "client-core",
  "cpal",
  "davey",
+ "deepfilternet",
  "dispatch2",
  "futures-util",
  "getrandom 0.4.3",
