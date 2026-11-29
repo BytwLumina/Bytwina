@@ -1503,8 +1503,7 @@ impl AudioSettingsPatch {
 					value,
 					"off" | "rnnoise" | "webrtc" | "deepfilternet" | "auto"
 				)
-			})
-			|| self.suppression_level.is_some_and(|value| value > 3)
+			}) || self.suppression_level.is_some_and(|value| value > 3)
 			|| self
 				.sensitivity_db
 				.is_some_and(|value| !(-80..=0).contains(&value))
