@@ -1633,7 +1633,7 @@ main-restoring-checking-your-saved-login = Sprawdzam zapisany login
 # Context: restoring
 main-restoring-connecting-to-discord = Łączenie z Discordem
 # Context: restoring_screen
-main-restoring-screen-bytwina = Serena
+main-restoring-screen-bytwina = Bytwina
 # Context: restoring_screen
 main-restoring-screen-use-a-different-account = Użyj innego konta
 # Context: restoring_screen
@@ -1672,7 +1672,7 @@ main-sign-in-preview-sample-conversations-no-discord-connection = Przykładowe r
 # Context: sign_in_screen
 main-sign-in-screen-independent-and-open-source-not-affiliated-with-discord = Niezależne i otwarte źródło. Nie powiązany z Discordem.
 # Context: sign_in_screen
-main-sign-in-screen-bytwina = Serena
+main-sign-in-screen-bytwina = Bytwina
 # Context: ui
 main-ui-cancel = Anulować
 # Context: ui

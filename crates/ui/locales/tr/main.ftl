@@ -1634,7 +1634,7 @@ main-restoring-checking-your-saved-login = Kayıtlı giriş bilgileriniz kontrol
 # Context: restoring
 main-restoring-connecting-to-discord = Discord'a bağlanma
 # Context: restoring_screen
-main-restoring-screen-bytwina = Serin
+main-restoring-screen-bytwina = Bytwina
 # Context: restoring_screen
 main-restoring-screen-use-a-different-account = Farklı bir hesap kullanın
 # Context: restoring_screen
@@ -1673,7 +1673,7 @@ main-sign-in-preview-sample-conversations-no-discord-connection = Örnek konuşm
 # Context: sign_in_screen
 main-sign-in-screen-independent-and-open-source-not-affiliated-with-discord = Bağımsız ve açık kaynak. Discord'a bağlı değildir.
 # Context: sign_in_screen
-main-sign-in-screen-bytwina = Serin
+main-sign-in-screen-bytwina = Bytwina
 # Context: ui
 main-ui-cancel = İptal etmek
 # Context: ui

@@ -1633,7 +1633,7 @@ main-restoring-checking-your-saved-login = Comprobando su inicio de sesión guar
 # Context: restoring
 main-restoring-connecting-to-discord = Conectándose a Discord
 # Context: restoring_screen
-main-restoring-screen-bytwina = serena
+main-restoring-screen-bytwina = Bytwina
 # Context: restoring_screen
 main-restoring-screen-use-a-different-account = Usa una cuenta diferente
 # Context: restoring_screen
@@ -1672,7 +1672,7 @@ main-sign-in-preview-sample-conversations-no-discord-connection = Conversaciones
 # Context: sign_in_screen
 main-sign-in-screen-independent-and-open-source-not-affiliated-with-discord = Independiente y de código abierto. No afiliado a Discord.
 # Context: sign_in_screen
-main-sign-in-screen-bytwina = serena
+main-sign-in-screen-bytwina = Bytwina
 # Context: ui
 main-ui-cancel = Cancelar
 # Context: ui
