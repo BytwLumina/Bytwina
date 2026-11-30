@@ -59,9 +59,7 @@ impl ProfileCache {
 	pub(crate) fn badges(&self, user: Id, now: Instant) -> Option<&[model::ProfileBadge]> {
 		self.badges
 			.iter()
-			.find(|row| {
-				row.user == user && now.saturating_duration_since(row.fetched) <= CACHE_TTL
-			})
+			.find(|row| row.user == user && now.saturating_duration_since(row.fetched) <= CACHE_TTL)
 			.map(|row| row.badges.as_slice())
 	}
 	pub(crate) fn insert_badges(

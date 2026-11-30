@@ -681,12 +681,8 @@ impl Desktop {
 		);
 		ui.add_space(22.0);
 		ui.label(
-			ui::design::semibold(
-				ui,
-				ui::i18n::translate("main-sign-in-screen-bytwina"),
-				34.0,
-			)
-			.color(p.text_strong),
+			ui::design::semibold(ui, ui::i18n::translate("main-sign-in-screen-bytwina"), 34.0)
+				.color(p.text_strong),
 		);
 		ui.add_space(10.0);
 		ui.add(
@@ -705,8 +701,10 @@ impl Desktop {
 			egui::FontId::new(11.0, ui::design::medium_family(ui.ctx())),
 			p.muted,
 		);
-		let (pill, _) =
-			ui.allocate_exact_size(egui::vec2(stage.size().x + 18.0, 21.0), egui::Sense::hover());
+		let (pill, _) = ui.allocate_exact_size(
+			egui::vec2(stage.size().x + 18.0, 21.0),
+			egui::Sense::hover(),
+		);
 		ui.painter().rect_stroke(
 			pill,
 			10,

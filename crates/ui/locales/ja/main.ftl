@@ -3,7 +3,7 @@
 language-system = システム
 language-group = 言語
 language-label = 表示言語
-language-description = セレインの言語を選択してください。 Discord のコンテンツは翻訳されません。
+language-description = Bytwina の言語を選択してください。 Discord のコンテンツは翻訳されません。
 section-user = ユーザー設定
 section-app = アプリの設定
 section-customization = カスタマイズ
@@ -30,7 +30,7 @@ description-messaging-permissions = 誰があなたに連絡できるか、そ�
 description-notifications = 受信する通知とその表示方法を選択します。
 description-registered-games = プレイ中のゲームを共有し、Bytwina が検出したゲームを修正・追加します。
 description-voice = マイク、スピーカー、カメラ、音声処理。
-description-keybinds = セレインのキーボード ショートカット。
+description-keybinds = Bytwina のキーボード ショートカット。
 description-storage = Bytwina がこのデバイスに保存しているもの。
 description-updates = このデバイスで Bytwina を常に最新の状態に保ってください。
 description-extensions = コミュニティプラグインを管理します。
@@ -55,17 +55,17 @@ general-hide-decorations = タイトルバーなし
 general-hide-decorations-description = タイル型ウィンドウ マネージャー向け: Bytwina 独自のものを含め、すべてのタイトルバーと境界線を削除します。Bytwina の移動、サイズ変更、終了はウィンドウ マネージャーで行います。
 general-custom-title-bar = カスタムタイトルバー
 general-custom-title-bar-description = システムのタイトルバーを Bytwina 独自の GTK 4 風ヘッダーバーに置き換えます。
-general-hide-title-bar = セレインのタイトルバーを非表示にする
+general-hide-title-bar = Bytwina のタイトルバーを非表示にする
 general-hide-title-bar-description = 代わりに、システムのタイトル バーとウィンドウ ボタンを使用してください。
-general-keep-menu-bar = セレインをメニューバーに置いておく
+general-keep-menu-bar = Bytwina をメニューバーに置いておく
 general-keep-system-tray = Bytwina をシステム トレイに入れておきます
 general-menu-bar-description = ウィンドウを閉じると、Bytwina がメニュー バーに表示されたままになります。終了するにはメニューから終了してください。
-general-linux-tray-description = クロージングによりセレインは継続します。トレイを使用して、表示、最小化、または終了します。
+general-linux-tray-description = クロージングにより Bytwina は継続します。トレイを使用して、表示、最小化、または終了します。
 general-windows-tray-description = ウィンドウを閉じると、Bytwina が通知領域に表示されたままになります。終了するにはメニューから終了してください。
 general-tray-unavailable = このプラットフォームではトレイを使用できません。
 general-graphics = グラフィックス
 general-render-with = でレンダリング
-general-gpu-restart = 次回セレイン起動時に有効となります。
+general-gpu-restart = 次回の Bytwina 起動時に有効となります。
 general-gpu-current-prefix = 現在絵を描いているのは
 general-steady-refresh-rate = リフレッシュレートを固定
 general-steady-refresh-rate-description = Bytwina がアクティブなウィンドウの間は、ディスプレイのリフレッシュレートで描画するため、可変リフレッシュレート (VRR、G-SYNC、FreeSync) のディスプレイでもちらつかずに一定のレートを保てます。消費電力が増えます。
@@ -217,7 +217,7 @@ account-menu-custom-status-editor-clear-after = 後クリア
 # Context: custom_status_editor
 account-menu-custom-status-editor-no-custom-status = カスタムステータスなし
 # Context: custom_status_editor
-account-menu-custom-status-editor-bytwina-clears-it = セレインがクリアする
+account-menu-custom-status-editor-bytwina-clears-it = Bytwina がクリアする
 # Context: custom_status_editor
 account-menu-custom-status-editor-status-text = ステータステキスト
 # Context: custom_status_editor
@@ -1634,7 +1634,7 @@ main-restoring-checking-your-saved-login = 保存されたログイン情報を�
 # Context: restoring
 main-restoring-connecting-to-discord = Discordに接続する
 # Context: restoring_screen
-main-restoring-screen-bytwina = セレイン
+main-restoring-screen-bytwina = Bytwina
 # Context: restoring_screen
 main-restoring-screen-use-a-different-account = 別のアカウントを使用する
 # Context: restoring_screen
@@ -1646,7 +1646,7 @@ main-sign-in-consent-i-own-this-account-and-authorize-this-session = 私はこ�
 # Context: sign_in_consent
 main-sign-in-consent-passwords-and-2fa-stay-on-discord-s-own-login-page = パスワードと 2FA は Discord 自体のログイン ページに残ります。セッション トークンのみが OS 資格情報ストアに保持されます。
 # Context: sign_in_disclosures
-main-sign-in-disclosures-about-bytwina = セレインについて
+main-sign-in-disclosures-about-bytwina = Bytwina について
 # Context: sign_in_disclosures
 main-sign-in-disclosures-connect-with-this-token = このトークンで接続します
 # Context: sign_in_disclosures
@@ -1664,7 +1664,7 @@ main-sign-in-header-sign-in-with-your-discord-account-to-get-started = 始める
 # Context: sign_in_header
 main-sign-in-header-welcome-back = おかえり
 # Context: sign_in_header
-main-sign-in-header-welcome-to-bytwina = セレインへようこそ
+main-sign-in-header-welcome-to-bytwina = Bytwina へようこそ
 # Context: sign_in_preview
 main-sign-in-status-copy-failure-details = エラーの詳細をコピー
 main-sign-in-preview-explore-the-offline-preview = オフライン プレビューを確認する
@@ -1673,7 +1673,7 @@ main-sign-in-preview-sample-conversations-no-discord-connection = 会話例。 D
 # Context: sign_in_screen
 main-sign-in-screen-independent-and-open-source-not-affiliated-with-discord = 独立したオープンソース。 Discordとは関係ありません。
 # Context: sign_in_screen
-main-sign-in-screen-bytwina = セレイン
+main-sign-in-screen-bytwina = Bytwina
 # Context: ui
 main-ui-cancel = キャンセル
 # Context: ui
@@ -2270,7 +2270,7 @@ screen-body-refresh = リフレッシュ
 # Context: body
 screen-body-screen-or-window = スクリーンまたはウィンドウ
 # Context: body
-screen-body-send-what-your-mac-plays-along-with-the-screen-bytwina = Mac で再生しているものを画面とともに送信します。セレイン自身の通話音声は省略されています。
+screen-body-send-what-your-mac-plays-along-with-the-screen-bytwina = Mac で再生しているものを画面とともに送信します。Bytwina 自身の通話音声は省略されています。
 # Context: body
 screen-body-share-sound-from-other-apps-even-when-sharing-one-window = 1 つのウィンドウを共有している場合でも、他のアプリのサウンドを共有します。 Bytwina 自身の音声は省略されています。
 # Context: body
@@ -4602,7 +4602,7 @@ reading-double-click-reaction = Double-click reaction
 
 ## crates/platform/src/app_menu.rs
 # Context: macos_menu_bar
-app-menu-about = Bytwinaについて
+app-menu-about = Bytwina について
 # Context: macos_menu_bar
 app-menu-updates = アップデートを確認…
 # Context: macos_menu_bar

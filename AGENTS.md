@@ -497,6 +497,8 @@ Derived predicates are thin wrappers over `permission()`: `can_view` (`VIEW_CHAN
 
 **Add a locale string:** add the key to every `main.ftl`, then reference it via
 `crate::i18n::translate("<key>")`. Missing keys fall back to English but must not ship broken.
+The product name is a proper noun: every catalog writes `Bytwina`, never a transliteration or a
+translated word.
 
 **Change a limit:** find every `const` with that name (`grep -rn "NAME" crates/`), the test that pins
 it, and the doc sentence asserting it (`docs/storage-policy.md`, `docs/performance.md`). Update all
