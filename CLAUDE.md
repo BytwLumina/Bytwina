@@ -193,7 +193,9 @@ Rules that avoid the compile-error cascade this repo has hit twice:
   tests in `crates/<crate>/tests/`; fixtures come from `test-support`.
 - i18n: adding a key means every `main.ftl`. A missing key falls back to English silently, so a
   full translation is a requirement, not a nicety. Use `translate`, `translate_args`,
-  `translate_count`; `translate_if_key` only for values that may be service text.
+  `translate_count`; `translate_if_key` only for values that may be service text. The product
+  name is a proper noun: every catalog writes `Bytwina`, never a transliteration or a translated
+  word.
 - Commits: Conventional Commit, scoped to the crate, message states **why**.
 
 ---
