@@ -20,6 +20,13 @@ ignore = [
     "RUSTSEC-2026-0383", # webpki-root-certs (transitive)
     "RUSTSEC-2026-0381", # webpki-roots (transitive)
     "RUSTSEC-2026-0386", # tokio (AsyncFd soundness advisory)
+    # AVX-512 scalar multiplication bug. For curve25519-dalek 4.0.0-4.1.3 the affected
+    # backend is only reachable from a nightly build that selects it at runtime; the
+    # workspace pins the stable 1.98.1 toolchain and never passes that cfg, so the locked
+    # 4.1.3 cannot hit it. Removing this needs ed25519-dalek and x25519-dalek on
+    # curve25519-dalek 5, i.e. the DAVE E2EE stack, which must be verified against a live
+    # voice session before it ships.
+    "RUSTSEC-2026-0620",
 ]
 
 [yanked]

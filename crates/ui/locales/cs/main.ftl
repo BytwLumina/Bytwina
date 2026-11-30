@@ -5146,3 +5146,7 @@ screen-share-network-checking = Kontrola sítě pro sdílení obrazovky…
 screen-share-securing-video = Zabezpečování videa obrazovky…
 screen-share-waiting-for-others = Náhled obrazovky · čekání na ostatní
 screen-share-live = Sdílíte svou obrazovku
+voice-voice-processing-controls-automatic = Automaticky
+voice-voice-processing-controls-automatic-noise-suppression-echo-cancellation-and-automatic-gain-for-speech = Automatické potlačení šumu, potlačení ozvěny a automatické zesílení pro řeč.
+voice-voice-processing-controls-uses-deepfilternet-and-rnnoise-when-this-device-is-too-busy-for-it = Používá DeepFilterNet a RNNoise, když je zařízení příliš vytížené.
+voice-voice-processing-controls-rnnoise-is-active-this-device-is-too-busy-for-deepfilternet = RNNoise je aktivní: zařízení je pro DeepFilterNet příliš vytížené.

@@ -188,6 +188,17 @@ strength_reduce 0.2.4 and transpose 0.2.3. Their license declarations and retain
 texts/notices are recorded in Cargo.lock and
 assets/licenses/voice/PROVENANCE.md and staged by the existing voice packager.
 
+Optional microphone noise suppression also uses **DeepFilterNet3**, the model and
+reference real-time path of [Rikorose/DeepFilterNet](https://github.com/Rikorose/DeepFilterNet)
+(MIT OR Apache-2.0), through `crates/deepfilternet`, a plain-Rust port derived from
+[ismailivanov/DeepFilterNetPlus](https://github.com/ismailivanov/DeepFilterNetPlus)
+commit `2dc5273d16e1e3769527ad0740654c5ccde581cc`. The model weights are embedded in the
+executable; no model or SDK is downloaded at runtime. The port adds no locked package: it
+uses realfft 3.5.0 and bytemuck 1.25.2, both already listed above. Its unmodified license
+texts are `assets/licenses/voice/deepfilternet-LICENSE-MIT.txt` and
+`deepfilternet-LICENSE-APACHE.txt`; `assets/licenses/voice/PROVENANCE.md` records the
+pinned sources and the model and weight hashes.
+
 Optional screen sharing adds **screencapturekit 10.0.3** (MIT OR Apache-2.0) on macOS, **windows-capture 2.0.1** (MIT) on Windows and **openh264 / openh264-sys2 0.9.8** (BSD-2-Clause) for source-built Cisco OpenH264 encoding. It reuses **image 0.25.10** (MIT OR Apache-2.0) for bounded scaling. Native frameworks are supplied by the OS. These dependencies stay behind the existing voice feature. Unmodified available license texts and source provenance are retained in `assets/licenses/voice/PROVENANCE.md`; the noted missing binding license text and existing full per-artifact redistribution review remain outstanding.
 
 Camera sending in the macOS build uses **openh264 0.9.8** and

@@ -23,7 +23,7 @@ target; macOS/Linux code exists but is paused.
 | Repo | `BytwLumina/Bytwina` — <https://github.com/BytwLumina/Bytwina> |
 | Releases | nightly on a 03:17 UTC schedule, manual `nightly`/`production` dispatch, and pushes touching `Cargo.*`, `apps/**`, `crates/**`, `.github/release/**`, `packaging/windows/**` |
 | Toolchain | pinned `1.98.1` (`rust-toolchain.toml`), edition 2024, resolver 3, `Cargo.lock` is committed |
-| Size | 13 crates + `apps/desktop` + 3 tools (`xtask`, `replay-bench`, `tray-debug`) |
+| Size | 14 crates + `apps/desktop` + 3 tools (`xtask`, `replay-bench`, `tray-debug`) |
 | Licence | MIT OR Apache-2.0, `publish = false`, author "Lumina contributors" |
 
 A build that compiles is **not** evidence that a Discord route works. See §10.
@@ -61,17 +61,18 @@ Dependency facts worth remembering (they are what the policy gate protects):
 ## 3. Layout and dependency rules
 
 ```
-apps/desktop/          59 modules — the only place network, core, UI and OS meet
+apps/desktop/          65 modules — the only place network, core, UI and OS meet
 crates/model/          UI-neutral entities, no I/O
 crates/discord-protocol/  wire JSON DTOs, bounded parsers
 crates/discord-gateway/   gateway WebSocket (zlib-stream, v10)
 crates/discord-api/       REST adapter (4 permits, 2 reserved for foreground)
 crates/discord-voice/     media, DAVE/E2EE
+crates/deepfilternet/     DeepFilterNet3 noise suppression in plain Rust
 crates/client-core/       State, commands, events, domain logic
 crates/session-cache/     one bounded RAM timeline window per channel
 crates/local-store/       SQLite, account-isolated
 crates/platform/          keyring, tray, notifications, hotkeys, webviews, MF capture
-crates/ui/             115 modules — egui views, tokens, i18n, artwork
+crates/ui/             118 modules — egui views, tokens, i18n, artwork
 crates/extensions/       Wasm plugin runtime
 crates/diagnostics/      opt-in bounded log
 crates/test-support/     synthetic fixtures only
@@ -99,7 +100,7 @@ file or a socket; `client-core` performing HTTP/WS itself.
 |---|---|
 | `Command` **70** variants, `Event` **90** variants | `crates/client-core/src/lib.rs` |
 | Locale catalogs: **15** languages (14 files + System) | `crates/ui/src/i18n.rs` `Language::ALL` |
-| `en-US` keys **3105**; `vi` **3105**; most others **2677**; `cs` 2755, `zh-*` 2749, `de` 2685 | `crates/ui/locales/*/main.ftl` |
+| `en-US` keys **3108**; `vi` **3108**; most others **2681**; `cs` 2759, `zh-*` 2753, `de` 2689 | `crates/ui/locales/*/main.ftl` |
 | SQLite schema **29** (`NATIVE_SCHEMA` = `READABLE_SCHEMA`) | `crates/local-store/src/lib.rs` |
 | Client build advertised **634_304** | `crates/client-core/src/fingerprint.rs` |
 | Timeline window **500 msgs / 4 MiB / 1024 mutations** | `crates/session-cache/src/lib.rs` |

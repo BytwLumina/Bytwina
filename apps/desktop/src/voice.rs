@@ -1195,6 +1195,7 @@ impl Voice {
 			failure = live.failure.get().copied();
 			let devices_ready = live.audio.is_ready();
 			ui.voice_microphone_unavailable = live.audio.microphone_unavailable();
+			ui.voice_suppression_fell_back = live.audio.suppression_fell_back();
 			if ui.voice_settings_open() {
 				ui.voice_preview_level = Some(live.audio.preview_level_db());
 				ctx.request_repaint_after(Duration::from_millis(50));
@@ -1401,6 +1402,10 @@ impl Voice {
 			}
 			self.mic_preview = None;
 			ui.voice_preview_level = None;
+			// A live call keeps naming its own suppressor; only an idle preview clears it.
+			if self.live.is_none() {
+				ui.voice_suppression_fell_back = false;
+			}
 			return;
 		}
 		if self.mic_preview.is_none() {
@@ -1469,11 +1474,13 @@ impl Voice {
 		if let Some(error) = error {
 			ui.voice_preview_requested = false;
 			ui.voice_preview_level = None;
+			ui.voice_suppression_fell_back = false;
 			ui.voice_preview_status = error;
 			self.mic_preview = None;
 			return;
 		}
 		ui.voice_preview_level = Some(preview.audio.preview_level_db());
+		ui.voice_suppression_fell_back = preview.audio.suppression_fell_back();
 		ui.voice_preview_status = if preview.audio.microphone_unavailable() {
 			"Microphone unavailable; check permission or choose another input. Retrying…"
 		} else if preview.audio.is_ready() {

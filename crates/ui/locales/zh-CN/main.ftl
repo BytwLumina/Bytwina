@@ -5155,3 +5155,7 @@ screen-share-network-checking = 正在检查屏幕共享网络…
 screen-share-securing-video = 正在保护屏幕视频…
 screen-share-waiting-for-others = 屏幕预览 · 正在等待其他人
 screen-share-live = 正在共享你的屏幕
+voice-voice-processing-controls-automatic = 自动
+voice-voice-processing-controls-automatic-noise-suppression-echo-cancellation-and-automatic-gain-for-speech = 语音的自动降噪、回声消除和自动增益。
+voice-voice-processing-controls-uses-deepfilternet-and-rnnoise-when-this-device-is-too-busy-for-it = 使用 DeepFilterNet，设备过于繁忙时改用 RNNoise。
+voice-voice-processing-controls-rnnoise-is-active-this-device-is-too-busy-for-deepfilternet = RNNoise 已启用：设备过于繁忙，无法运行 DeepFilterNet。

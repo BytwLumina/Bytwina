@@ -5057,3 +5057,7 @@ screen-share-network-checking = Vérification du réseau de partage d'écran…
 screen-share-securing-video = Sécurisation de la vidéo d'écran…
 screen-share-waiting-for-others = Aperçu de l'écran · en attente des autres
 screen-share-live = Partage de votre écran
+voice-voice-processing-controls-automatic = Automatique
+voice-voice-processing-controls-automatic-noise-suppression-echo-cancellation-and-automatic-gain-for-speech = Suppression automatique du bruit, annulation d'écho et gain automatique pour la voix.
+voice-voice-processing-controls-uses-deepfilternet-and-rnnoise-when-this-device-is-too-busy-for-it = Utilise DeepFilterNet, et RNNoise lorsque l'appareil est trop occupé.
+voice-voice-processing-controls-rnnoise-is-active-this-device-is-too-busy-for-deepfilternet = RNNoise est actif : l'appareil est trop occupé pour DeepFilterNet.

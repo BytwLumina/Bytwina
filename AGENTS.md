@@ -150,11 +150,11 @@ primary UI is not Electron and not a WebView; webviews exist only for login and 
 | Licence | Dual MIT OR Apache-2.0, `publish = false` |
 | Author | "Lumina contributors"; org `BytwLumina`; repo `BytwLumina/Bytwina` |
 | Platforms | **Windows 10/11 is the current target**; macOS/Linux code exists but builds are paused |
-| Size | ~356k lines of Rust across 14 crates and one app (excluding `vendor/`) |
+| Size | ~360k lines of Rust across 14 crates and one app (excluding `vendor/`) |
 
-Largest files, so you know where the weight is: `crates/ui/src/lib.rs` (10.4k lines),
-`apps/desktop/src/main.rs` (7.5k), `crates/client-core/src/lib.rs` (6.8k),
-`apps/desktop/src/connection.rs` (4.2k).
+Largest files, so you know where the weight is: `crates/ui/src/lib.rs` (10.5k lines),
+`apps/desktop/src/main.rs` (7.8k), `crates/client-core/src/lib.rs` (7.1k),
+`apps/desktop/src/connection.rs` (4.1k).
 
 ### Design invariants
 
@@ -168,22 +168,25 @@ Largest files, so you know where the weight is: `crates/ui/src/lib.rs` (10.4k li
 
 ## 6.2 Directory layout
 
+Module counts are `.rs` files under each `src/`; line counts are rounded (k = thousand lines).
+
 ```
 Bytwina/
-├── apps/desktop/          58 modules, binary "bytwina" — wires network, core, ui, OS
+├── apps/desktop/          65 modules, binary "bytwina" — wires network, core, ui, OS (52.4k)
 ├── crates/
-│   ├── model/             42 modules — UI-neutral entities (11k lines)
-│   ├── discord-protocol/  45 modules — wire JSON DTOs (16.8k)
-│   ├── discord-gateway/   11 modules — WebSocket Gateway (9.6k)
-│   ├── discord-api/       30 modules — REST adapter (13.7k)
-│   ├── discord-voice/     33 modules — media, DAVE/E2EE (25k)
-│   ├── client-core/       51 modules — state and domain logic (45k)
+│   ├── model/             48 modules — UI-neutral entities (11.9k)
+│   ├── discord-protocol/  50 modules — wire JSON DTOs (18.3k)
+│   ├── discord-gateway/   11 modules — WebSocket Gateway (9.5k)
+│   ├── discord-api/       36 modules — REST adapter (14.6k)
+│   ├── discord-voice/     49 modules — media, DAVE/E2EE (24.7k)
+│   ├── deepfilternet/     3 modules — DeepFilterNet3 noise suppression (0.7k)
+│   ├── client-core/       57 modules — state and domain logic (47.2k)
 │   ├── session-cache/     bounded RAM timeline (1.7k)
-│   ├── local-store/       SQLite cache, schema v29 (4k)
-│   ├── platform/          OS integration (15k)
-│   ├── ui/                110 modules — egui views, theme, i18n (131k)
-│   ├── extensions/        Wasm plugin runtime (5k)
-│   ├── diagnostics/       opt-in bounded log (1.2k)
+│   ├── local-store/       SQLite cache, schema v29 (3.9k)
+│   ├── platform/          OS integration (14.7k)
+│   ├── ui/                118 modules — egui views, theme, i18n (132.9k)
+│   ├── extensions/        Wasm plugin runtime (4.9k)
+│   ├── diagnostics/       opt-in bounded log (1.1k)
 │   └── test-support/      synthetic fixtures (2.8k)
 ├── tools/                 xtask, replay-bench, tray-debug, icon generators
 ├── extensions/            SDK, catalog.json, sample plugins and themes
@@ -279,7 +282,7 @@ Account-isolated SQLite, schema **v29** (`NATIVE_SCHEMA`/`READABLE_SCHEMA`). Tab
 `channel_preferences`, `account_presence`, `accounts`. Windows of `MAX_WINDOW_BYTES = 4 MiB`,
 media JSON capped at `256 KiB`. Migrations are transactional and tested against legacy schemas.
 
-### `crates/ui` — interface (131k, 110 modules)
+### `crates/ui` — interface (132.9k, 118 modules)
 `lib.rs` is the shell; `design.rs` owns tokens and palette (`THEME_FIELDS`, 18 colour slots);
 `timeline.rs`, `markdown.rs`, `highlight.rs`, `emoji.rs`, `avatars.rs`, `fonts.rs` (name fonts),
 `i18n.rs` (Fluent), `local_time.rs`, `scroll.rs`, `settings.rs`, `theme_editor.rs`, `profiles.rs`,
@@ -293,13 +296,13 @@ Tokens: `RADIUS = 16`, `PAD = 20.0`, `BUTTON_HEIGHT = 38.0`, `TITLE_BAR_HEIGHT =
 `MAX_CUSTOM_FONT_BYTES = 32 MiB`, `DEFAULT_IDLE_TIMEOUT_SECS = 600`.
 
 i18n: 14 languages (`i18n::Language::ALL`, `cs de en-US es fr it ja pl pt-BR ru tr vi zh-CN zh-TW`)
-backed by `crates/ui/locales/<tag>/main.ftl`; the `en-US` catalog carries the same **3105** keys as
+backed by `crates/ui/locales/<tag>/main.ftl`; the `en-US` catalog carries the same **3108** keys as
 every other locale that has been translated in full. Adding a
 string means adding it to **every** locale or it falls back to English. Status strings in the core
 are `&'static str`, so the shell stores the locale *key* and translates once at the toast boundary
 via `translate_if_key`.
 
-### `crates/discord-voice` — media (25k, 33 modules)
+### `crates/discord-voice` — media (24.7k, 49 modules)
 Transport, crypto (DAVE/E2EE, vendored hpke), screen capture, camera, video encode/decode
 (AV1/HEVC/H264), mixer, jitter buffer, `stream_sync`, `stream_playout`, `transport_feedback`,
 `video_reorder`. Negotiation, codec choice and teardown rules are in `docs/voice.md`.
@@ -318,7 +321,7 @@ module 4 MiB, background 2 MiB, preview 256 KiB, catalog 1 MiB, IO 256 KiB, stor
 Capabilities are declared in the manifest and gated per invocation; `ApiProxy` and `Storage` are the
 only pair allowed to combine, and only for plugin kind with panel/activation actions.
 
-### `apps/desktop` — wiring (52k, 58 modules)
+### `apps/desktop` — wiring (52.4k, 65 modules)
 `main.rs` (shell), `connection.rs` (event pump, queues), `voice.rs`, `video.rs`, `audio.rs`,
 `updater*.rs` (SHA-256 + length verified self-update), `extensions*.rs` (catalog, download with
 DNS-pinned SSRF guard, sandbox glue), `sign_in.rs`, `tray_window.rs`, `game_activity.rs`, `captcha.rs`,
@@ -629,7 +632,7 @@ Changing any of these without updating the test breaks CI:
 | legacy SDK fixture **574_991 bytes** | `crates/extensions/examples/legacy_sdk_check.rs` + fixture README |
 | session cache **500 / 4 MiB / 1024** | `crates/session-cache/src/lib.rs` |
 | `WINDOWS_FILES` allowlist | `apps/desktop/src/updater_install.rs` — must list every packaged top-level entry |
-| locale key count **3105** in `en-US` | `crates/ui/locales/*/main.ftl` |
+| locale key count **3108** in `en-US` | `crates/ui/locales/*/main.ftl` |
 | SQLite schema **29** | `crates/local-store/src/lib.rs` |
 | extension limits (16/4/2/0.25 MiB, 8 plugins, 64 capabilities) | `crates/extensions/src/lib.rs` |
 | `THEME_FIELDS` order (18) | `crates/ui/src/design.rs` and `theme_editor` |

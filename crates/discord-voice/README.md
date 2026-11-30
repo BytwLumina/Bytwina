@@ -17,7 +17,7 @@ Budgets: 64 KiB voice WebSocket frames/messages; 4 KiB UDP receive limit; 1,275-
 
 These tests do not establish Discord compatibility or microphone/speaker quality. Actual two-way audio with an official Discord client remains an owner-operated live gate. No hardware audio access is performed by default tests. Receive streams mix into one 20 ms playback frame with hard clipping to the valid sample range; this is not an automatic gain controller. This implementation has fixed jitter buffering, profile-controlled AEC3 echo cancellation, system-default fallback for selected devices absent when opening audio, and no globally captured push-to-talk. Use headphones for live validation. Windows/Linux audio and macOS microphone permission remain unverified until explicitly exercised on those systems.
 
-The HPKE dependency has a small [source security backport](../../vendor/hpke-rs/LUMINA-PATCH.md) replacing its affected SHAKE dependency with RustCrypto sha3. All modified MPL-2.0 component source ships in voice packages. Current dependency findings and remediation are recorded in [the audit](../../docs/dependency-audit.md).
+The HPKE dependency has a small [source security backport](../../vendor/hpke-rs/LUMINA-PATCH.md) replacing its affected SHAKE dependency with RustCrypto sha3. All modified MPL-2.0 component source ships in voice packages. Current dependency findings and remediation are recorded in [the threat model's dependency audit policy](../../docs/threat-model.md) and its [`cargo audit` exceptions](../../.cargo/audit.toml).
 
 `Audio::set_gain(input_percent, output_percent)` adjusts software levels (persisted by the desktop) without
 opening/restarting devices. Values are clamped to 0..=200%, with 100% defaults. Two integer
@@ -59,7 +59,7 @@ but does not prove that the owner's live no-audio report is resolved.
 
 When enabled, AEC uses Sonora 0.2.0 with its default adaptive delay estimator and
 high-pass filter, in two 10 ms blocks per 20 ms mono frame. WebRTC suppression shares
-this processor; optional RNNoise follows it. Digital-only AGC, when
+this processor; optional RNNoise or DeepFilterNet follows it. Digital-only AGC, when
 enabled, follows denoising and is capped at 20 dB. Manual gain, the local input meter
 and optional sensitivity gating follow; Studio bypasses all DSP and sensitivity gating.
 The rendered-reference ring holds eight frames (30,720 PCM bytes / 160 ms), in
@@ -88,9 +88,10 @@ between transport ticks flush it. `cargo run --locked -p discord-voice --example
 checks batched capture continuity and gate/stall flushing alongside synthetic AEC.
 
 The desktop persists Voice Isolation, Studio and Custom profiles via the shared
-`VoiceProcessing` model. Voice Isolation selects RNNoise, AEC3, digital AGC and
-−55 dBFS sensitivity; Studio retains only manual gain and privacy/permission gates.
-Custom selects Off, RNNoise (nnnoiseless 0.5.2), or WebRTC (levels 0–3),
+`VoiceProcessing` model. Voice Isolation selects automatic suppression, AEC3, digital
+AGC and −55 dBFS sensitivity; Studio retains only manual gain and privacy/permission
+gates. Custom selects Automatic, Off, RNNoise (nnnoiseless 0.5.2), WebRTC or
+DeepFilterNet (levels 0–3 for WebRTC, DeepFilterNet and Automatic),
 independent echo cancellation/AGC and optional −80..=0 dBFS sensitivity. Sensitivity
 uses 3 dB hysteresis, 200 ms release and a 5 ms ramp. Local activity uses the selected
 threshold, or −70 dBFS when open; remote indicators remain display-only at −45 dBFS.

@@ -5043,3 +5043,7 @@ screen-share-network-checking = Ekran paylaşımı ağı denetleniyor…
 screen-share-securing-video = Ekran videosu güvenli hale getiriliyor…
 screen-share-waiting-for-others = Ekran önizlemesi · diğerleri bekleniyor
 screen-share-live = Ekranınızı paylaşıyorsunuz
+voice-voice-processing-controls-automatic = Otomatik
+voice-voice-processing-controls-automatic-noise-suppression-echo-cancellation-and-automatic-gain-for-speech = Konuşma için otomatik gürültü bastırma, yankı engelleme ve otomatik kazanç.
+voice-voice-processing-controls-uses-deepfilternet-and-rnnoise-when-this-device-is-too-busy-for-it = DeepFilterNet kullanır, cihaz çok meşgulse RNNoise'a geçer.
+voice-voice-processing-controls-rnnoise-is-active-this-device-is-too-busy-for-deepfilternet = RNNoise etkin: cihaz DeepFilterNet için çok meşgul.
