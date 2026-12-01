@@ -1565,6 +1565,9 @@ keybinds-row-reset = Reset
 # Context: show_voice
 keybinds-show-voice-enable-global-keybinds = Enable global keybinds
 # Context: show_voice
+keybinds-show-voice-keep-transmitting-briefly-after-you-let-go-so-the-end-of-a-word-is-not-cut-off = Keep transmitting briefly after you let go, so the end of a word is not cut off.
+keybinds-show-voice-push-to-talk-release-delay = Push to talk release delay
+
 keybinds-show-voice-global-availability = Global availability
 # Context: show_voice
 keybinds-show-voice-use-voice-shortcuts-while-another-app-is-focused-when-off = Use voice shortcuts while another app is focused. When off, shortcuts only work while Bytwina is focused.

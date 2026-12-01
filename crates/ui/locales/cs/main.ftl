@@ -1564,6 +1564,9 @@ keybinds-row-reset = Resetovat
 # Context: show_voice
 keybinds-show-voice-enable-global-keybinds = Povolit globální klávesové zkratky
 # Context: show_voice
+keybinds-show-voice-keep-transmitting-briefly-after-you-let-go-so-the-end-of-a-word-is-not-cut-off = Po uvolnění klávesy se ještě krátce vysílá, aby se neustřihl konec slova.
+keybinds-show-voice-push-to-talk-release-delay = Zpoždění uvolnění Push to talk
+
 keybinds-show-voice-global-availability = Globální dostupnost
 # Context: show_voice
 keybinds-show-voice-use-voice-shortcuts-while-another-app-is-focused-when-off = Používejte hlasové zkratky, když je zaměřena jiná aplikace. Když je vypnuto, zkratky fungují pouze při zaostření Bytwina.

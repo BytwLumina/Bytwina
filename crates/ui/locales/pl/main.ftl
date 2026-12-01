@@ -1553,6 +1553,9 @@ keybinds-row-reset = Nastawić
 # Context: show_voice
 keybinds-show-voice-enable-global-keybinds = Włącz globalne skróty klawiszowe
 # Context: show_voice
+keybinds-show-voice-keep-transmitting-briefly-after-you-let-go-so-the-end-of-a-word-is-not-cut-off = Po puszczeniu klawisza transmisja trwa jeszcze chwilę, aby nie uciąć końca słowa.
+keybinds-show-voice-push-to-talk-release-delay = Opóźnienie zwolnienia przycisku mówienia
+
 keybinds-show-voice-global-availability = Globalna dostępność
 # Context: show_voice
 keybinds-show-voice-use-voice-shortcuts-while-another-app-is-focused-when-off = Używaj skrótów głosowych, gdy aktywna jest inna aplikacja. Gdy opcja ta jest wyłączona, skróty działają tylko wtedy, gdy Bytwina jest skupiony.

@@ -1553,6 +1553,9 @@ keybinds-row-reset = Reset
 # Context: show_voice
 keybinds-show-voice-enable-global-keybinds = Abilita le combinazioni di tasti globali
 # Context: show_voice
+keybinds-show-voice-keep-transmitting-briefly-after-you-let-go-so-the-end-of-a-word-is-not-cut-off = Continua a trasmettere per un attimo dopo il rilascio, così la fine di una parola non viene tagliata.
+keybinds-show-voice-push-to-talk-release-delay = Ritardo di rilascio di Spingi per parlare
+
 keybinds-show-voice-global-availability = Disponibilità globale
 # Context: show_voice
 keybinds-show-voice-use-voice-shortcuts-while-another-app-is-focused-when-off = Utilizza le scorciatoie vocali mentre è attiva un'altra app. Quando sono disattivate, le scorciatoie funzionano solo mentre Bytwina è concentrato.

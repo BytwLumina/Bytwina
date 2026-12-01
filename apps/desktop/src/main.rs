@@ -1117,6 +1117,8 @@ struct Desktop {
 	startup: startup::Startup,
 	tray: Option<platform::tray::Tray>,
 	hotkeys: platform::hotkeys::Hotkeys,
+	/// When a released push-to-talk key stops transmitting, after the release delay.
+	ptt_release: Option<std::time::Instant>,
 	/// Linux desktop light/dark preference; winit reports it everywhere else.
 	system_theme: platform::system_theme::SystemTheme,
 	tray_error: Option<&'static str>,
@@ -2750,6 +2752,7 @@ impl Desktop {
 			app_menu,
 			instance: Default::default(),
 			hotkeys,
+			ptt_release: None,
 			system_theme,
 			tray_error: None,
 			#[cfg(feature = "demo")]
@@ -6392,9 +6395,27 @@ impl eframe::App for Desktop {
 				}
 			}
 		}
-		self.messaging.voice_ptt_active = self.messaging.voice_push_to_talk
-			&& self.state.voice.active.is_some()
-			&& (self.messaging.push_to_talk_down(ctx) || self.hotkeys.push_to_talk_down());
+		// Transmission lingers for the release delay after the key is let go, so the end of a
+		// word is not clipped; the deadline schedules its own repaint.
+		let now = std::time::Instant::now();
+		let enabled = self.messaging.voice_push_to_talk && self.state.voice.active.is_some();
+		let held =
+			enabled && (self.messaging.push_to_talk_down(ctx) || self.hotkeys.push_to_talk_down());
+		let suppressed = !ctx.input(|input| input.focused) || ctx.egui_wants_keyboard_input();
+		let (talking, deadline) = ptt_transmission(
+			enabled,
+			held,
+			suppressed,
+			self.messaging.voice_ptt_active,
+			self.ptt_release,
+			now,
+			self.messaging.keybinds.push_to_talk_release(),
+		);
+		self.ptt_release = deadline;
+		if let Some(until) = deadline {
+			ctx.request_repaint_after(until - now);
+		}
+		self.messaging.voice_ptt_active = talking;
 		self.notification_runtime.ptt(
 			self.messaging.voice_push_to_talk,
 			!self.fixture_only
@@ -6406,7 +6427,7 @@ impl eframe::App for Desktop {
 						client_core::voice::Phase::Connected | client_core::voice::Phase::Waiting
 					)
 				}),
-			self.messaging.voice_ptt_active,
+			talking,
 			self.messaging.notification_options,
 			ctx,
 		);
@@ -7507,9 +7528,78 @@ fn plaintext_login_dir() -> Option<std::path::PathBuf> {
 		.map(|root| root.join("plaintext-login"))
 }
 
+/// Whether push-to-talk is transmitting, and the deadline of a lingering release.
+///
+/// The delay softens a deliberate release, so every other end of transmission — losing focus,
+/// typing, leaving the call, turning push-to-talk off — ends it at once: a microphone that is no
+/// longer under a held key must not stay live for a frozen shortcut.
+fn ptt_transmission(
+	enabled: bool,
+	held: bool,
+	suppressed: bool,
+	was_transmitting: bool,
+	deadline: Option<std::time::Instant>,
+	now: std::time::Instant,
+	delay: std::time::Duration,
+) -> (bool, Option<std::time::Instant>) {
+	if held {
+		return (true, None);
+	}
+	if !enabled || suppressed {
+		return (false, None);
+	}
+	if deadline.is_some_and(|until| until > now) {
+		return (true, deadline);
+	}
+	if deadline.is_some() || !was_transmitting {
+		return (false, None);
+	}
+	let until = now + delay;
+	if until > now {
+		(true, Some(until))
+	} else {
+		(false, None)
+	}
+}
+
 #[cfg(test)]
 mod tests {
 	use super::*;
+	#[test]
+	fn a_release_lingers_but_lost_focus_and_a_call_end_do_not() {
+		let now = std::time::Instant::now();
+		let delay = std::time::Duration::from_millis(20);
+		assert_eq!(
+			ptt_transmission(true, true, false, false, None, now, delay),
+			(true, None)
+		);
+		let (talking, deadline) = ptt_transmission(true, false, false, true, None, now, delay);
+		assert!(talking);
+		assert_eq!(deadline, Some(now + delay));
+		assert_eq!(
+			ptt_transmission(true, false, false, true, deadline, now + delay, delay),
+			(false, None)
+		);
+		let zero = std::time::Duration::ZERO;
+		assert_eq!(
+			ptt_transmission(true, false, false, true, None, now, zero),
+			(false, None)
+		);
+		// Mid-linger: losing focus, typing, leaving the call or turning push-to-talk off closes
+		// the microphone at once, and nothing re-arms on a later frame.
+		let lingering = ptt_transmission(true, false, false, true, None, now, delay).1;
+		for (enabled, suppressed) in [(true, true), (false, false)] {
+			assert_eq!(
+				ptt_transmission(enabled, false, suppressed, true, lingering, now, delay),
+				(false, None)
+			);
+		}
+		// A frame that never transmitted does not start one.
+		assert_eq!(
+			ptt_transmission(true, false, false, false, None, now, delay),
+			(false, None)
+		);
+	}
 	#[cfg(feature = "demo")]
 	#[test]
 	fn group_demo_loads_history_before_observing_typing() {

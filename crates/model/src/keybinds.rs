@@ -49,6 +49,10 @@ pub fn is_mouse_button(name: &str) -> bool {
 /// Upper bound on user-defined extra bindings, keeping saved preferences small.
 pub const MAX_CUSTOM_BINDINGS: usize = 32;
 
+/// Discord's push-to-talk release delay range and default, in milliseconds.
+pub const MAX_PUSH_TO_TALK_RELEASE_MS: u16 = 2000;
+pub const DEFAULT_PUSH_TO_TALK_RELEASE_MS: u16 = 20;
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum KeybindAction {
@@ -158,6 +162,9 @@ pub struct Keybinds {
 	pub toggle_deafen: KeyChord,
 	/// Unassigned by default; the empty key is valid only for optional actions.
 	pub copy_issue_diagnostics: KeyChord,
+	/// How long push-to-talk keeps transmitting after its key is released, so the end of a
+	/// word is not cut off. Clamped to [`MAX_PUSH_TO_TALK_RELEASE_MS`] where it is read.
+	pub push_to_talk_release_ms: u16,
 	/// Extra user-defined bindings for any action; unassigned rows are not saved.
 	#[serde(
 		default,
@@ -231,12 +238,21 @@ impl Default for Keybinds {
 			toggle_mute: KeyChord::new("M", PRIMARY | SHIFT),
 			toggle_deafen: KeyChord::new("D", PRIMARY | SHIFT),
 			copy_issue_diagnostics: KeyChord::new("", 0),
+			push_to_talk_release_ms: DEFAULT_PUSH_TO_TALK_RELEASE_MS,
 			custom: Vec::new(),
 		}
 	}
 }
 
 impl Keybinds {
+	/// The release delay within Discord's range.
+	pub fn push_to_talk_release(&self) -> std::time::Duration {
+		std::time::Duration::from_millis(u64::from(
+			self.push_to_talk_release_ms
+				.min(MAX_PUSH_TO_TALK_RELEASE_MS),
+		))
+	}
+
 	pub fn chord(&self, action: KeybindAction) -> &KeyChord {
 		match action {
 			KeybindAction::ShowShortcuts => &self.show_shortcuts,
@@ -352,6 +368,21 @@ mod tests {
 		assert!(bindings.is_valid());
 		bindings.send_message = KeyChord::new("", 0);
 		assert!(!bindings.is_valid());
+	}
+
+	#[test]
+	fn a_saved_release_delay_is_clamped_to_the_slider_range() {
+		// A hand-edited preference must not keep the microphone open indefinitely.
+		let mut bindings = Keybinds::default();
+		assert_eq!(
+			bindings.push_to_talk_release().as_millis(),
+			u128::from(DEFAULT_PUSH_TO_TALK_RELEASE_MS)
+		);
+		bindings.push_to_talk_release_ms = u16::MAX;
+		assert_eq!(
+			bindings.push_to_talk_release().as_millis(),
+			u128::from(MAX_PUSH_TO_TALK_RELEASE_MS)
+		);
 	}
 
 	#[test]

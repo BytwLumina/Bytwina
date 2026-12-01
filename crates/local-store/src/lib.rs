@@ -2191,10 +2191,19 @@ mod tests {
 			.remove("copy_issue_diagnostics");
 		// Files written before custom bindings existed have no `custom` key at all.
 		old_bindings.as_object_mut().unwrap().remove("custom");
+		// A preference saved before the release delay existed keeps the default, not zero.
+		old_bindings
+			.as_object_mut()
+			.unwrap()
+			.remove("push_to_talk_release_ms");
 		let restored: model::Keybinds = serde_json::from_value(old_bindings).unwrap();
 		assert!(restored.is_valid());
 		assert!(restored.custom.is_empty());
 		assert_eq!(restored.copy_issue_diagnostics, model::KeyChord::new("", 0));
+		assert_eq!(
+			restored.push_to_talk_release_ms,
+			model::keybinds::DEFAULT_PUSH_TO_TALK_RELEASE_MS
+		);
 		assert_eq!(
 			restored.send_message,
 			model::Keybinds::default().send_message

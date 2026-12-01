@@ -1554,6 +1554,9 @@ keybinds-row-reset = Sıfırla
 # Context: show_voice
 keybinds-show-voice-enable-global-keybinds = Genel tuş bağlantılarını etkinleştir
 # Context: show_voice
+keybinds-show-voice-keep-transmitting-briefly-after-you-let-go-so-the-end-of-a-word-is-not-cut-off = Tuşu bıraktıktan sonra kısa bir süre daha gönderim yaparak kelimenin sonunun kesilmesini önler.
+keybinds-show-voice-push-to-talk-release-delay = Konuşmak için bas bırakma gecikmesi
+
 keybinds-show-voice-global-availability = Küresel kullanılabilirlik
 # Context: show_voice
 keybinds-show-voice-use-voice-shortcuts-while-another-app-is-focused-when-off = Başka bir uygulamaya odaklanırken ses kısayollarını kullanın. Kapalıyken kısayollar yalnızca Bytwina odaklandığında çalışır.

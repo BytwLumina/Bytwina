@@ -1553,6 +1553,9 @@ keybinds-row-reset = Zurücksetzen
 # Context: show_voice
 keybinds-show-voice-enable-global-keybinds = Aktivieren Sie globale Tastenkombinationen
 # Context: show_voice
+keybinds-show-voice-keep-transmitting-briefly-after-you-let-go-so-the-end-of-a-word-is-not-cut-off = Sendet kurz weiter, nachdem du die Taste losgelassen hast, damit das Wortende nicht abgeschnitten wird.
+keybinds-show-voice-push-to-talk-release-delay = Verzögerung beim Loslassen von Push-to-talk
+
 keybinds-show-voice-global-availability = Globale Verfügbarkeit
 # Context: show_voice
 keybinds-show-voice-use-voice-shortcuts-while-another-app-is-focused-when-off = Verwenden Sie Sprachverknüpfungen, während eine andere App fokussiert ist. Wenn diese Option deaktiviert ist, funktionieren Verknüpfungen nur, während Bytwina fokussiert ist.

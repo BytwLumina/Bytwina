@@ -1553,6 +1553,9 @@ keybinds-row-reset = Reiniciar
 # Context: show_voice
 keybinds-show-voice-enable-global-keybinds = Habilitar atalhos de teclado globais
 # Context: show_voice
+keybinds-show-voice-keep-transmitting-briefly-after-you-let-go-so-the-end-of-a-word-is-not-cut-off = Continua transmitindo por um instante depois de soltar, para não cortar o fim da palavra.
+keybinds-show-voice-push-to-talk-release-delay = Atraso ao soltar Empurre para falar
+
 keybinds-show-voice-global-availability = Disponibilidade global
 # Context: show_voice
 keybinds-show-voice-use-voice-shortcuts-while-another-app-is-focused-when-off = Use atalhos de voz enquanto outro aplicativo está em foco. Quando desativados, os atalhos só funcionam enquanto Bytwina está focado.
