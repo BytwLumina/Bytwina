@@ -6399,8 +6399,8 @@ impl eframe::App for Desktop {
 		// word is not clipped; the deadline schedules its own repaint.
 		let now = std::time::Instant::now();
 		let enabled = self.messaging.voice_push_to_talk && self.state.voice.active.is_some();
-		let held = enabled
-			&& (self.messaging.push_to_talk_down(ctx) || self.hotkeys.push_to_talk_down());
+		let held =
+			enabled && (self.messaging.push_to_talk_down(ctx) || self.hotkeys.push_to_talk_down());
 		let suppressed = !ctx.input(|input| input.focused) || ctx.egui_wants_keyboard_input();
 		let (talking, deadline) = ptt_transmission(
 			enabled,
