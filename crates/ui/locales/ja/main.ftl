@@ -2027,6 +2027,7 @@ profile-edit-form-png-jpeg-gif-or-webp-up-to-8-mb-cropped = PNG、JPEG、GIF、�
 profile-edit-form-profile-color = プロファイルの色
 # Context: form
 profile-edit-form-profile-picture = プロフィール写真
+profile-edit-form-profile-frame = プロフィールフレーム
 # Context: form
 profile-edit-form-remove = 取り除く
 # Context: form

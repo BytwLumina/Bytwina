@@ -4946,6 +4946,7 @@ profile-edit-form-premium-accounts-can-add-a-banner = Tài khoản Premium mới
 profile-edit-form-decoration = Trang trí ảnh đại diện
 profile-edit-form-nameplate = Bảng tên
 profile-edit-form-profile-effect = Hiệu ứng hồ sơ
+profile-edit-form-profile-frame = Khung hồ sơ
 profile-edit-form-default = Mặc định
 profile-edit-form-none = Không dùng
 

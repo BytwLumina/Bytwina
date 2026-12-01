@@ -72,7 +72,19 @@ pub fn encode_profile_metadata(changes: &model::ProfileEdit) -> Option<serde_jso
 	if let Some(banner) = &changes.banner {
 		fields.insert("banner".into(), serde_json::json!(banner));
 	}
-	if let Some(sku) = changes.profile_effect_sku {
+	if let Some(frame) = changes.profile_frame_sku {
+		// The official client equips effects and frames as one replacement list; a frame
+		// cannot be sent without the effect it must preserve.
+		let mut skus = Vec::with_capacity(2);
+		if let Some(effect) = changes.profile_effect_sku.flatten() {
+			skus.push(effect.to_string());
+		}
+		if let Some(frame) = frame {
+			skus.push(frame.to_string());
+		}
+		fields.insert("collectibles_sku_ids".into(), serde_json::json!(skus));
+	} else if let Some(sku) = changes.profile_effect_sku {
+		// The legacy single-effect field still applies when no frame is involved.
 		fields.insert(
 			"profile_effect_id".into(),
 			serde_json::json!(sku.map(|sku| sku.to_string())),
@@ -633,6 +645,35 @@ mod tests {
 		assert_eq!(
 			encode_profile_metadata(&changes).unwrap(),
 			json!({"theme_colors": [0x123456, 0xabcdef]})
+		);
+	}
+	#[test]
+	fn profile_frames_are_equipped_with_and_cleared_from_the_collectibles_list() {
+		let equipped = model::ProfileEdit {
+			profile_effect_sku: Some(Some(Id(10))),
+			profile_frame_sku: Some(Some(Id(12))),
+			..Default::default()
+		};
+		assert_eq!(
+			encode_profile_metadata(&equipped).unwrap(),
+			json!({"collectibles_sku_ids": ["10", "12"]})
+		);
+		let cleared = model::ProfileEdit {
+			profile_effect_sku: Some(Some(Id(10))),
+			profile_frame_sku: Some(None),
+			..Default::default()
+		};
+		assert_eq!(
+			encode_profile_metadata(&cleared).unwrap(),
+			json!({"collectibles_sku_ids": ["10"]})
+		);
+		let effect_only = model::ProfileEdit {
+			profile_effect_sku: Some(None),
+			..Default::default()
+		};
+		assert_eq!(
+			encode_profile_metadata(&effect_only).unwrap(),
+			json!({"profile_effect_id": null})
 		);
 	}
 	#[test]

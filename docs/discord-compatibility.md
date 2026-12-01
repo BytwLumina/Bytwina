@@ -82,8 +82,9 @@ instead of guessing.
 These surfaces use normal-account routes that the community documents but this client has **not**
 verified against a live session:
 
-- `PATCH /users/@me/profile` with `banner` (PNG data URI) and `profile_effect_id`. Premium only,
-  according to the documentation. Account fields keep going to `PATCH /users/@me`.
+- `PATCH /users/@me/profile` with `banner` (PNG data URI), `profile_effect_id` and the
+  `collectibles_sku_ids` replacement list used to equip a frame. Premium only, according to the
+  documentation. Account fields keep going to `PATCH /users/@me`.
 - `PATCH /users/@me` with `avatar_decoration_sku_id` and `nameplate_sku_id`; a nested `null` clears.
 - `GET /users/@me/collectibles-purchases` for the owned list the picker shows.
 - `GET /soundboard-default-sounds`, `GET /guilds/{id}/soundboard-sounds` and
@@ -263,10 +264,19 @@ establish it.
   the card height and are hidden when responsive and the card is at least 0.625 as wide
   as it is tall. Borders tile down the card. Back layers sit behind the card and front
   layers over it. The popout keeps the overflow on screen.
+- **Equipping effects and frames:** the editor sends `collectibles_sku_ids` in the
+  `PATCH /users/@me/profile` body, a full replacement list of the equipped effect and frame
+  SKU ids as strings. Clearing a frame omits it from that list; an effect-only save still
+  uses the legacy `profile_effect_id`. The list is a replacement of both kinds, not a delta,
+  which is why a frame save carries the effect forward. Shape taken on December 1, 2026 from
+  public reverse engineering of the canary profile-save module (435911) and the community
+  clients that follow it — **unofficial**, and delivery here is **unverified** against a live
+  session.
 
 Unknown palettes, layer kinds, anchors, malformed values and expired items are dropped
-without rejecting the user, member row or profile. Cosmetic editing is not supported. All
-five are shown by default, matching the official client; each can be hidden individually in
+without rejecting the user, member row or profile. Avatar decorations, nameplates, profile
+effects and frames can be equipped from the profile editor. All five are shown by default,
+matching the official client; each can be hidden individually in
 Settings › Appearance › Profile cosmetics, and hidden ones stay unrequested and without
 catalog reads. This is a local display choice; nothing is sent to Discord.
 

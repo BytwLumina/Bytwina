@@ -2026,6 +2026,7 @@ profile-edit-form-png-jpeg-gif-or-webp-up-to-8-mb-cropped = PNG, JPEG, GIF oder 
 profile-edit-form-profile-color = Profilfarbe
 # Context: form
 profile-edit-form-profile-picture = Profilbild
+profile-edit-form-profile-frame = Profilrahmen
 # Context: form
 profile-edit-form-remove = Entfernen
 # Context: form

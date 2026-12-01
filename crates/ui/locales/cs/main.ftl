@@ -2037,6 +2037,7 @@ profile-edit-form-png-jpeg-gif-or-webp-up-to-8-mb-cropped = PNG, JPEG, GIF nebo 
 profile-edit-form-profile-color = Barva profilu
 # Context: form
 profile-edit-form-profile-picture = Profilový obrázek
+profile-edit-form-profile-frame = Rámeček profilu
 # Context: form
 profile-edit-form-remove = Odstranit
 # Context: form

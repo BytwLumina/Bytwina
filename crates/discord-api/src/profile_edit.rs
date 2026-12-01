@@ -118,6 +118,9 @@ impl DiscordApi {
 					.as_ref()
 					.is_some_and(|avatar| avatar.is_some() != saved.user.avatar.is_some())
 				|| changes
+					.profile_frame_sku
+					.is_some_and(|sku| sku != saved.frame_sku)
+				|| changes
 					.theme_colors
 					.as_ref()
 					.is_some_and(|theme| *theme != saved.theme_colors)

@@ -2042,6 +2042,7 @@ profile-edit-form-png-jpeg-gif-or-webp-up-to-8-mb-cropped = PNG、JPEG、GIF 或
 profile-edit-form-profile-color = 個人檔案顏色
 # Context: form
 profile-edit-form-profile-picture = 頭像
+profile-edit-form-profile-frame = 個人檔案邊框
 # Context: form
 profile-edit-form-remove = 移除
 # Context: form

@@ -513,7 +513,8 @@ API doc, and the theme JSON in `extensions/themes/`.
 split across two endpoints — account fields (`global_name`, `avatar`, `avatar_decoration_sku_id`,
 `nameplate_sku_id`, `display_name_font_id`, `display_name_effect_id` and `display_name_colors` go to
 `PATCH /users/@me`; `banner`, `theme_colors` and `profile_effect_id` go to
-`PATCH /users/@me/profile`. `discord-protocol::profile::encode_profile_metadata` holds the second
+`PATCH /users/@me/profile`. Frames are equipped by also sending the equipped effect and frame as
+`collectibles_sku_ids`; `discord-protocol::profile::encode_profile_metadata` holds the second
 group. Per-server profile metadata uses `PATCH /guilds/{guild.id}/profile/@me`; do not route it
 through the global editor. A new command needs a `Command`/`Event` pair, an API arm in `crates/discord-api/src/lib.rs`,
 a reducer in `client-core`, and a demo arm in `apps/desktop/src/main.rs`.
