@@ -248,7 +248,8 @@ impl Keybinds {
 	/// The release delay within Discord's range.
 	pub fn push_to_talk_release(&self) -> std::time::Duration {
 		std::time::Duration::from_millis(u64::from(
-			self.push_to_talk_release_ms.min(MAX_PUSH_TO_TALK_RELEASE_MS),
+			self.push_to_talk_release_ms
+				.min(MAX_PUSH_TO_TALK_RELEASE_MS),
 		))
 	}
 
