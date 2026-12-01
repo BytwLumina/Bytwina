@@ -89,20 +89,6 @@ pub(super) fn show_voice(
 	let colors = design::palette(ui);
 	voice_section(ui, bindings, capturing);
 	ui.add_space(10.0);
-	let mut release = bindings
-		.push_to_talk_release_ms
-		.min(MAX_PUSH_TO_TALK_RELEASE_MS);
-	let detail = "keybinds-show-voice-keep-transmitting-briefly-after-you-let-go-so-the-end-of-a-word-is-not-cut-off";
-	design::slider_row(
-		ui,
-		"keybinds-show-voice-push-to-talk-release-delay",
-		Some(detail),
-		&mut release,
-		0..=MAX_PUSH_TO_TALK_RELEASE_MS,
-		" ms",
-	);
-	bindings.push_to_talk_release_ms = release;
-	ui.add_space(10.0);
 	ui.label(design::eyebrow(
 		ui,
 		crate::i18n::translate("keybinds-show-voice-global-availability"),
@@ -125,14 +111,41 @@ fn voice_section(
 	bindings: &mut Keybinds,
 	capturing: &mut Option<CaptureTarget>,
 ) {
-	section(
+	design::group(ui, "Voice", |ui| {
+		design::hint(
+			ui,
+			"Control your microphone and incoming audio during a connected call.",
+		);
+		ui.add_space(4.0);
+		for (index, action) in VOICE.iter().copied().enumerate() {
+			if index > 0 {
+				design::card_divider(ui);
+			}
+			row(ui, action, bindings, capturing);
+			if action == KeybindAction::PushToTalk {
+				// The delay softens this shortcut, so it sits with it inside the card; on the
+				// bare page the slider's tighter row spacing would leak into everything after it.
+				design::card_divider(ui);
+				release_row(ui, bindings);
+			}
+		}
+	});
+}
+
+fn release_row(ui: &mut egui::Ui, bindings: &mut Keybinds) {
+	let mut release = bindings
+		.push_to_talk_release_ms
+		.min(MAX_PUSH_TO_TALK_RELEASE_MS);
+	let detail = "keybinds-show-voice-keep-transmitting-briefly-after-you-let-go-so-the-end-of-a-word-is-not-cut-off";
+	design::slider_row(
 		ui,
-		"Voice",
-		"Control your microphone and incoming audio during a connected call.",
-		VOICE,
-		bindings,
-		capturing,
+		"keybinds-show-voice-push-to-talk-release-delay",
+		Some(detail),
+		&mut release,
+		0..=MAX_PUSH_TO_TALK_RELEASE_MS,
+		" ms",
 	);
+	bindings.push_to_talk_release_ms = release;
 }
 
 #[derive(Clone, Copy)]
