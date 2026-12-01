@@ -1554,6 +1554,9 @@ keybinds-row-reset = Перезагрузить
 # Context: show_voice
 keybinds-show-voice-enable-global-keybinds = Включить глобальные привязки клавиш
 # Context: show_voice
+keybinds-show-voice-keep-transmitting-briefly-after-you-let-go-so-the-end-of-a-word-is-not-cut-off = Микрофон остаётся включённым ещё немного после отпускания клавиши, чтобы не обрезать конец слова.
+keybinds-show-voice-push-to-talk-release-delay = Задержка после отпускания кнопки
+
 keybinds-show-voice-global-availability = Глобальная доступность
 # Context: show_voice
 keybinds-show-voice-use-voice-shortcuts-while-another-app-is-focused-when-off = Используйте голосовые команды, пока другое приложение находится в фокусе. Если этот параметр отключен, сочетания клавиш работают только тогда, когда Серейн сфокусирована.

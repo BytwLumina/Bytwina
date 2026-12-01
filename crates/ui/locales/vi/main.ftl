@@ -1564,6 +1564,9 @@ keybinds-row-reset = Đặt lại
 # Context: show_voice
 keybinds-show-voice-enable-global-keybinds = Kích hoạt tổ hợp phím chung
 # Context: show_voice
+keybinds-show-voice-keep-transmitting-briefly-after-you-let-go-so-the-end-of-a-word-is-not-cut-off = Tiếp tục truyền âm thanh một lúc sau khi nhả phím, để không bị cắt mất cuối từ.
+keybinds-show-voice-push-to-talk-release-delay = Độ trễ nhả phím nhấn để nói
+
 keybinds-show-voice-global-availability = Tính khả dụng toàn cầu
 # Context: show_voice
 keybinds-show-voice-use-voice-shortcuts-while-another-app-is-focused-when-off = Sử dụng phím tắt giọng nói trong khi tập trung vào một ứng dụng khác. Khi tắt, các phím tắt chỉ hoạt động khi Bytwina được tập trung.

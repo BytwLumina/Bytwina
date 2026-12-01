@@ -1,7 +1,7 @@
 //! Remappable application shortcuts and the device-local global push-to-talk binding.
 use crate::design;
 use egui::{Event, InputState, Key, Modifiers, RichText};
-use model::{CustomBinding, KeyChord, KeybindAction, Keybinds};
+use model::{CustomBinding, KeyChord, KeybindAction, Keybinds, MAX_PUSH_TO_TALK_RELEASE_MS};
 
 /// Which row is recording its next key or mouse button.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -88,6 +88,20 @@ pub(super) fn show_voice(
 ) {
 	let colors = design::palette(ui);
 	voice_section(ui, bindings, capturing);
+	ui.add_space(10.0);
+	let mut release = bindings
+		.push_to_talk_release_ms
+		.min(MAX_PUSH_TO_TALK_RELEASE_MS);
+	let detail = "keybinds-show-voice-keep-transmitting-briefly-after-you-let-go-so-the-end-of-a-word-is-not-cut-off";
+	design::slider_row(
+		ui,
+		"keybinds-show-voice-push-to-talk-release-delay",
+		Some(detail),
+		&mut release,
+		0..=MAX_PUSH_TO_TALK_RELEASE_MS,
+		" ms",
+	);
+	bindings.push_to_talk_release_ms = release;
 	ui.add_space(10.0);
 	ui.label(design::eyebrow(
 		ui,

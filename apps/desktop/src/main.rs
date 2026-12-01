@@ -1117,6 +1117,8 @@ struct Desktop {
 	startup: startup::Startup,
 	tray: Option<platform::tray::Tray>,
 	hotkeys: platform::hotkeys::Hotkeys,
+	/// When a released push-to-talk key stops transmitting, after the release delay.
+	ptt_release: Option<std::time::Instant>,
 	/// Linux desktop light/dark preference; winit reports it everywhere else.
 	system_theme: platform::system_theme::SystemTheme,
 	tray_error: Option<&'static str>,
@@ -2750,6 +2752,7 @@ impl Desktop {
 			app_menu,
 			instance: Default::default(),
 			hotkeys,
+			ptt_release: None,
 			system_theme,
 			tray_error: None,
 			#[cfg(feature = "demo")]
@@ -6392,9 +6395,23 @@ impl eframe::App for Desktop {
 				}
 			}
 		}
-		self.messaging.voice_ptt_active = self.messaging.voice_push_to_talk
+		// Transmission lingers for the release delay after the key is let go, so the end of a
+		// word is not clipped; the deadline schedules its own repaint.
+		let now = std::time::Instant::now();
+		let talking = self.messaging.voice_push_to_talk
 			&& self.state.voice.active.is_some()
 			&& (self.messaging.push_to_talk_down(ctx) || self.hotkeys.push_to_talk_down());
+		if talking {
+			self.ptt_release = None;
+		} else if self.messaging.voice_ptt_active && self.ptt_release.is_none() {
+			self.ptt_release = Some(now + self.messaging.keybinds.push_to_talk_release());
+		}
+		let lingering = self.ptt_release.is_some_and(|until| until > now);
+		match self.ptt_release {
+			Some(until) if lingering => ctx.request_repaint_after(until - now),
+			_ => self.ptt_release = None,
+		}
+		self.messaging.voice_ptt_active = talking || lingering;
 		self.notification_runtime.ptt(
 			self.messaging.voice_push_to_talk,
 			!self.fixture_only

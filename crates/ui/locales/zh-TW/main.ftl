@@ -1569,6 +1569,9 @@ keybinds-row-reset = 重設
 # Context: show_voice
 keybinds-show-voice-enable-global-keybinds = 啟用全域快捷鍵
 # Context: show_voice
+keybinds-show-voice-keep-transmitting-briefly-after-you-let-go-so-the-end-of-a-word-is-not-cut-off = 放開按鍵後短暫繼續傳送，避免詞尾被截斷。
+keybinds-show-voice-push-to-talk-release-delay = 按住說話放開延遲
+
 keybinds-show-voice-global-availability = 全域可用性
 # Context: show_voice
 keybinds-show-voice-use-voice-shortcuts-while-another-app-is-focused-when-off = 焦點在其他應用程式時也能使用語音快捷鍵。關閉時，快捷鍵僅在 Bytwina 有焦點時有效。

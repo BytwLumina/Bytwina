@@ -1554,6 +1554,9 @@ keybinds-row-reset = リセット
 # Context: show_voice
 keybinds-show-voice-enable-global-keybinds = グローバルキーバインドを有効にする
 # Context: show_voice
+keybinds-show-voice-keep-transmitting-briefly-after-you-let-go-so-the-end-of-a-word-is-not-cut-off = キーを離してから少しの間送信を続け、言葉の最後が切れないようにします。
+keybinds-show-voice-push-to-talk-release-delay = プッシュして話すの解除遅延
+
 keybinds-show-voice-global-availability = グローバルな可用性
 # Context: show_voice
 keybinds-show-voice-use-voice-shortcuts-while-another-app-is-focused-when-off = 別のアプリがフォーカスされているときに音声ショートカットを使用します。オフの場合、ショートカットは Bytwina がフォーカスされている間のみ機能します。
