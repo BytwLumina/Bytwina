@@ -4679,6 +4679,13 @@ impl Desktop {
 									profile.user.avatar = avatar
 										.map(|_| "0123456789abcdef0123456789abcdef".to_owned());
 								}
+								if let Some(sku) = changes.profile_frame_sku {
+									// Only the fixture's own frame has local artwork.
+									if sku != profile.frame_sku {
+										profile.frame = None;
+									}
+									profile.frame_sku = sku;
+								}
 							}
 							Ok(Box::new(profile))
 						})

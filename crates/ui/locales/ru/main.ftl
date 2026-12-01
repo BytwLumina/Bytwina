@@ -2027,6 +2027,7 @@ profile-edit-form-png-jpeg-gif-or-webp-up-to-8-mb-cropped = PNG, JPEG, GIF ил�
 profile-edit-form-profile-color = Цвет профиля
 # Context: form
 profile-edit-form-profile-picture = Изображение профиля
+profile-edit-form-profile-frame = Рамка профиля
 # Context: form
 profile-edit-form-remove = Удалять
 # Context: form

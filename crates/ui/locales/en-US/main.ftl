@@ -5043,6 +5043,7 @@ profile-edit-form-premium-accounts-can-add-a-banner = Premium accounts can add a
 profile-edit-form-decoration = Avatar decoration
 profile-edit-form-nameplate = Nameplate
 profile-edit-form-profile-effect = Profile effect
+profile-edit-form-profile-frame = Profile frame
 profile-edit-form-default = Default
 profile-edit-form-none = None
 

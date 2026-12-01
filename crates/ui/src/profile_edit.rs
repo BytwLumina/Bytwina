@@ -17,6 +17,7 @@ struct Draft {
 	decoration: Option<Option<Id>>,
 	nameplate: Option<Option<Id>>,
 	effect: Option<Option<Id>>,
+	frame: Option<Option<Id>>,
 	theme_colors: Option<[u32; 2]>,
 	display_name_style: Option<NameStyle>,
 }
@@ -37,12 +38,20 @@ impl Draft {
 			decoration: None,
 			nameplate: None,
 			effect: None,
+			frame: None,
 			theme_colors: profile.theme_colors,
 			display_name_style,
 		}
 	}
 	fn changes(&self, profile: &UserProfile) -> ProfileEdit {
 		let name = (!self.name.is_empty()).then(|| self.name.clone());
+		// A frame save replaces the effect and frame together, so a frame-only change
+		// carries the equipped effect forward instead of dropping it.
+		let effect = if self.frame.is_some() && self.effect.is_none() {
+			Some(profile.effect_sku)
+		} else {
+			self.effect
+		};
 		ProfileEdit {
 			global_name: (name != profile.global_name).then_some(name),
 			bio: (self.bio != profile.bio).then(|| self.bio.clone()),
@@ -59,7 +68,8 @@ impl Draft {
 			},
 			avatar_decoration_sku: self.decoration,
 			nameplate_sku: self.nameplate,
-			profile_effect_sku: self.effect,
+			profile_effect_sku: effect,
+			profile_frame_sku: self.frame,
 			theme_colors: (self.theme_colors != profile.theme_colors).then_some(self.theme_colors),
 			display_name_style: (self.display_name_style
 				!= profile
@@ -606,7 +616,7 @@ fn form(
 		},
 	);
 	ui.add_space(8.0);
-	// Separate calls: the three selections are distinct fields borrowed mutably in turn.
+	// Separate calls: the four selections are distinct fields borrowed mutably in turn.
 	decor_row(
 		ui,
 		"profile-edit-form-decoration",
@@ -628,6 +638,14 @@ fn form(
 		"profile-edit-form-profile-effect",
 		model::CollectibleKind::Effect,
 		&mut draft.effect,
+		owned,
+	);
+	ui.add_space(6.0);
+	decor_row(
+		ui,
+		"profile-edit-form-profile-frame",
+		model::CollectibleKind::Frame,
+		&mut draft.frame,
 		owned,
 	);
 	ui.add_space(6.0);
@@ -1119,6 +1137,31 @@ mod tests {
 		assert_eq!(draft.pronouns, "she/her");
 		assert!(draft.name.is_empty() && draft.bio.is_empty());
 		assert_eq!(draft.changes(&profile).pronouns, None);
+	}
+	#[test]
+	fn a_frame_change_keeps_the_equipped_effect_in_the_save() {
+		let user = model::User {
+			flags: model::AccountFlags::default(),
+			id: model::Id(1),
+			name: "Synthetic".into(),
+			avatar: None,
+			webhook: false,
+			kind: Default::default(),
+			discriminator: 0,
+			primary_guild: None,
+			cosmetics: None,
+		};
+		let profile = crate::profiles::synthetic(&user, None);
+		let mut draft = Draft::from_profile(&profile);
+		draft.frame = Some(Some(model::Id(9202)));
+		let changes = draft.changes(&profile);
+		assert_eq!(changes.profile_effect_sku, Some(profile.effect_sku));
+		assert_eq!(changes.profile_frame_sku, Some(Some(model::Id(9202))));
+		draft.frame = Some(None);
+		let cleared = draft.changes(&profile);
+		assert_eq!(cleared.profile_effect_sku, Some(profile.effect_sku));
+		assert_eq!(cleared.profile_frame_sku, Some(None));
+		assert!(cleared.valid());
 	}
 	#[test]
 	fn preview_drops_an_effect_the_draft_cleared() {

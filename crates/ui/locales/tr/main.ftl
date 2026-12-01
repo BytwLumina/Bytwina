@@ -2027,6 +2027,7 @@ profile-edit-form-png-jpeg-gif-or-webp-up-to-8-mb-cropped = 8 MB'a kadar PNG, JP
 profile-edit-form-profile-color = Profil rengi
 # Context: form
 profile-edit-form-profile-picture = Profil resmi
+profile-edit-form-profile-frame = Profil çerçevesi
 # Context: form
 profile-edit-form-remove = Kaldırmak
 # Context: form

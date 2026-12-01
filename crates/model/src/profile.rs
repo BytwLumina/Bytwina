@@ -26,6 +26,8 @@ pub struct ProfileEdit {
 	pub nameplate_sku: Option<Option<Id>>,
 	/// Equipped profile effect SKU; nested `None` clears it. Premium accounts only.
 	pub profile_effect_sku: Option<Option<Id>>,
+	/// Equipped profile frame SKU; nested `None` clears it. Premium accounts only.
+	pub profile_frame_sku: Option<Option<Id>>,
 	/// Two profile theme colors; nested `None` restores the default theme.
 	pub theme_colors: Option<Option<[u32; 2]>>,
 	/// Display name font/effect/colors; nested `None` restores the default style.
@@ -76,6 +78,9 @@ impl ProfileEdit {
 				.is_none_or(|sku| sku.is_none_or(|sku| sku.0 != 0))
 			&& self
 				.profile_effect_sku
+				.is_none_or(|sku| sku.is_none_or(|sku| sku.0 != 0))
+			&& self
+				.profile_frame_sku
 				.is_none_or(|sku| sku.is_none_or(|sku| sku.0 != 0))
 			&& self.global_name.as_ref().is_none_or(|name| {
 				name.as_ref().is_none_or(|name| {
@@ -138,6 +143,11 @@ mod edit_tests {
 		edit.global_name = Some(None);
 		edit.pronouns = Some(String::new());
 		edit.accent_color = Some(None);
+		edit.profile_frame_sku = Some(Some(Id(1)));
+		assert!(edit.valid());
+		edit.profile_frame_sku = Some(Some(Id(0)));
+		assert!(!edit.valid());
+		edit.profile_frame_sku = Some(None);
 		assert!(edit.valid());
 		edit.global_name = Some(Some(" ".into()));
 		assert!(!edit.valid());

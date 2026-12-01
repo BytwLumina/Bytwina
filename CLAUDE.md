@@ -289,8 +289,9 @@ defaulting to `Top`. Fix the geometry or the decode — never widen the clip to 
 
 - Two endpoints: account fields (`global_name`, `bio`, `pronouns`, `accent_color`, `avatar`,
   `avatar_decoration_sku_id`, `nameplate_sku_id`, `display_name_*`) go to `PATCH /users/@me`;
-  metadata (`banner`, `theme_colors`, `profile_effect_id`) goes to `PATCH /users/@me/profile`.
-  Server-scoped metadata goes to `PATCH /guilds/{id}/profile/@me` and is a separate command.
+  metadata (`banner`, `theme_colors`, `profile_effect_id`, or `collectibles_sku_ids` when a frame
+  changes) goes to `PATCH /users/@me/profile`. Server-scoped metadata goes to
+  `PATCH /guilds/{id}/profile/@me` and is a separate command.
 - `Draft::changes` sends only explicitly changed fields; nested `None` clears.
 - `accept_avatar` receives the native picker result; a new picture is a PNG data URI capped by
   `MAX_PROFILE_AVATAR_URI`, and the preview texture is stored in `pending_picture`.
@@ -299,10 +300,11 @@ defaulting to `Top`. Fix the geometry or the decode — never widen the clip to 
 - The editor preview draws the **saved** profile plus pending picture/draft text. It never paints
   the equipped frame or effect today. If the owner says the preview does not match the real card,
   the fix is to run the same `paint_collectibles` path there, not to add a second drawing.
-- **Profile frames cannot be equipped from this editor**: `ProfileEdit` has no frame field and the
-  UI has no frame picker. Frames are display-only (decoded from the profile). Adding the picker
-  means: a `profile_frame_sku` field in `ProfileEdit` (model + `valid()`), the wire field in
-  `encode_profile_metadata`, the `CollectibleKind::Frame` decor row, and a demo arm.
+- Profile frames use `profile_frame_sku`, mirroring `profile_effect_sku` in `ProfileEdit` and
+  `valid()`. A frame save carries the equipped effect forward and encodes both as the
+  `collectibles_sku_ids` replacement list in `encode_profile_metadata`; an effect-only save keeps
+  using `profile_effect_id`. The `CollectibleKind::Frame` decor row reads the same owned list, and
+  the demo `EditProfile` arm drops fixture artwork when the chosen SKU does not match it.
 
 ### 8.4 Banner
 
@@ -368,7 +370,7 @@ in the manifest that pins it, e.g. `crates/diagnostics/Cargo.toml`).
 - Do not claim macOS/Linux artefacts, notarized builds, or working quest heartbeats
   (the heartbeat route rejects non-Electron user agents; the client does not send them).
 - Known paused work: macOS/Linux builds, `fuzz`, `extension-sdk`, Nix, package repositories,
-  scheduled-event creation, heartbeat-driven quests, frame equipping from the editor.
+  scheduled-event creation, heartbeat-driven quests.
 
 ---
 
