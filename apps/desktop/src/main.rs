@@ -7565,7 +7565,6 @@ fn ptt_transmission(
 #[cfg(test)]
 mod tests {
 	use super::*;
-	#[cfg(feature = "demo")]
 	#[test]
 	fn a_release_lingers_but_lost_focus_and_a_call_end_do_not() {
 		let now = std::time::Instant::now();
@@ -7601,6 +7600,7 @@ mod tests {
 			(false, None)
 		);
 	}
+	#[cfg(feature = "demo")]
 	#[test]
 	fn group_demo_loads_history_before_observing_typing() {
 		let mut state = test_support::demo_state();
