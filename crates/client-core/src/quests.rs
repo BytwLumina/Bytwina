@@ -468,7 +468,6 @@ mod tests {
 				kind: "PLAY_ON_DESKTOP".to_owned(),
 				value: 900,
 				completed: false,
-				heartbeat: None,
 			}],
 			..Default::default()
 		};
